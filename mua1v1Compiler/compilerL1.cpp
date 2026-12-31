@@ -621,10 +621,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				if (string_to_int_check(lexer_ed_code[i]))
 				{
 					if (0 > std::stoi(lexer_ed_code[i]) || 15 < std::stoi(lexer_ed_code[i]))
-						{
-							error_mes = "インプットポート番号は0から15までです。場所は" + lexer_ed_code[i + 1] + "です。";
-							return {};
-						}
+					{
+						error_mes = "インプットポート番号は0から15までです。場所は" + lexer_ed_code[i + 1] + "です。";
+						return {};
+					}
 					complete_assemblyL3.push_back({ "input", "1", std::to_string(std::stoi(lexer_ed_code[i])) });
 					one_assemblyL3.push_back("1");
 					abnormal = false;
