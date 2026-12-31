@@ -85,7 +85,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 						return {};
 					}
 				}
-				if (string_to_int_check(lexer_ed_code[i]))
+				if (lexer_ed_code[i].find_first_not_of("0123456789") == std::string::npos)
 				{
 					error_mes = lexer_ed_code[i] + " はラベル名として使用できません。場所は" + lexer_ed_code[i + 1] + "です。";
 					return {};
@@ -119,7 +119,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 
 		// 数字が先頭に来ている場合はおかしいのでエラー
 
-		if (string_to_int_check(lexer_ed_code[i]))
+		if (lexer_ed_code[i].find_first_not_of("0123456789") == std::string::npos)
 		{
 			error_mes = "変数名に数字のみは使用できません。場所は" + lexer_ed_code[i + 1] + "です。";
 			return {};
