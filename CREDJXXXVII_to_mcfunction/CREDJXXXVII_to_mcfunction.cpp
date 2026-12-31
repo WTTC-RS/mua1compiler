@@ -333,6 +333,10 @@ int main() try
 
     // Ü‚è•Ô‚·‚Ü‚Å‚Ì’M”
     int limit_step = std::stoi(HEADER2[2]);
+    if (limit_step <= 0)
+    {
+        throw std::invalid_argument("Wrap count must be positive");
+    }
 
     // ¡‚©‚ç•ÏŠ·‚·‚és‚Ì“à—e
     std::vector<std::string> rom_line;
