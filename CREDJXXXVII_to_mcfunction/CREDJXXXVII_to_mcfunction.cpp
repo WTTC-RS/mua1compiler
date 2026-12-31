@@ -324,6 +324,10 @@ int main() try
 
     // Ü‚è•Ô‚·•ûŠp
     std::string second_direction = HEADER1[1];
+    if (first_direction[1] == second_direction[1])
+    {
+        throw std::invalid_argument("ROM directions must use different axes");
+    }
 
     // x‚Ì’M‚ÌˆÚ“®‹——£
     int x_step_move = std::stoi(HEADER2[0]);
