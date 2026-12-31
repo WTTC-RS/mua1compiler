@@ -188,13 +188,14 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 
 		// ÅŒã‚Ì•Ï”‚Ì”z’u‚ğˆÛ‚µ‚â‚·‚­‚·‚é—Dæ”’l’²®
 
+		const double retention = (2.0 * i - asmL2_block.instruction.size() + 1) * last_variable_maintain;
 		for (int j = 0; j < asmL2_block.instruction.back().before_exe_reg.size(); j++)
 		{
 			if (asmL2_block.instruction[i].before_exe_reg[j] == asmL2_block.instruction.back().after_exe_reg[j] && "" != asmL2_block.instruction.back().after_exe_reg[j])
 			{
-				if (0 < (i * 2 - asmL2_block.instruction.size() + 1) * last_variable_maintain)
+				if (0 < retention)
 				{
-					register_priority[j] -= (i * 2 - asmL2_block.instruction.size() + 1) * last_variable_maintain;
+					register_priority[j] -= retention;
 				}
 			}
 		}
