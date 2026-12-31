@@ -95,10 +95,14 @@ void writeCSV(const std::vector<std::string>& data)
 bool string_to_int_check(std::string str)
 {
     try {
-        int num = std::stoi(str);
-        return true;
+        std::size_t pos = 0;
+        std::stoi(str, &pos);
+        return pos == str.size();
     }
     catch (const std::invalid_argument& e) {
+        return false;
+    }
+    catch (const std::out_of_range& e) {
         return false;
     }
 }
