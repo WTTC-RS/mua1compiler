@@ -132,6 +132,10 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
         {
             inst_vector.push_back(value);
         }
+        if (inst_vector.size() != 4 || instruction.back() == ',')
+        {
+            throw std::invalid_argument("Invalid machine instruction");
+        }
 
         // 0n‚Ü‚è‚Å‹ô””Ô–Ú‚Ìmsa3–½—ß‚ÌãˆÊ8bit‚ğ barrel ‚É‘‚«‚Ş
 
@@ -158,6 +162,10 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
             while (std::getline(inst_stream, value, ','))
             {
                 inst_vector.push_back(value);
+            }
+            if (inst_vector.size() != 4 || instruction.back() == ',')
+            {
+                throw std::invalid_argument("Invalid machine instruction");
             }
 
             // 0n‚Ü‚è‚ÅŠï””Ô–Ú‚Ìmsa3–½—ß‚ÌãˆÊ8bit‚ğ barrel ‚É‘‚«‚Ş
