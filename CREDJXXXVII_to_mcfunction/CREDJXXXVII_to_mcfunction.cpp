@@ -12,6 +12,7 @@
 #include <array>
 #include <sstream>
 #include <stdexcept>
+#include <climits>
 
 #include <windows.h>
 #include <commdlg.h>
@@ -108,12 +109,12 @@ bool string_to_int_check(std::string str)
 }
 
 // 座標計算
-std::array<int, 2> pos_calculation(int line_number, std::string first_direction, int first_direction_limit, std::string second_direction, int x_start, int x_step_move, int z_start, int z_step_move)
+std::array<int, 2> pos_calculation(int line_number, std::string first_direction, int first_direction_limit, std::string second_direction, int x_start, long long x_step_move, int z_start, long long z_step_move)
 {
     int first_direction_step = line_number % first_direction_limit;
     int second_direction_step = line_number / first_direction_limit;
-    int x_pos = 0;
-    int z_pos = 0;
+    long long x_pos = 0;
+    long long z_pos = 0;
     if ("+X" == first_direction)
     {
         x_pos = x_start + x_step_move * first_direction_step;
@@ -162,7 +163,11 @@ std::array<int, 2> pos_calculation(int line_number, std::string first_direction,
             x_pos = x_start - x_step_move * second_direction_step;
         }
     }
-    return std::array<int, 2> {x_pos, z_pos};
+    if (x_pos < INT_MIN || x_pos > INT_MAX || z_pos < INT_MIN || z_pos > INT_MAX)
+    {
+        throw std::out_of_range("ROM coordinate out of range");
+    }
+    return std::array<int, 2> {static_cast<int>(x_pos), static_cast<int>(z_pos)};
 }
 
 // string をカンマの所で別要素の array にする
@@ -364,9 +369,13 @@ int main() try
 
 
     // mcfunctionに変換
-    for (int i = 3; i < input_data.size(); i++)
+    if (y_start_pos < INT_MIN + 14 || input_data.size() - 4 > INT_MAX)
     {
-        std::array<int, 2> x_z_pos = pos_calculation(i - 3, first_direction, limit_step, second_direction, x_start_pos, x_step_move, z_start_pos, z_step_move);
+        throw std::out_of_range("ROM coordinate or row index out of range");
+    }
+    for (std::size_t i = 3; i < input_data.size(); i++)
+    {
+        std::array<int, 2> x_z_pos = pos_calculation(static_cast<int>(i - 3), first_direction, limit_step, second_direction, x_start_pos, x_step_move, z_start_pos, z_step_move);
         rom_line = comma_separate(input_data[i]);
         if (8 != rom_line.size())
         {
