@@ -176,15 +176,15 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 
 		// 変数に何かを入れる場合
 
-		for (int j = 0; j < variable_list.size(); j++)
+		for (std::size_t j = 0; "output" == lexer_ed_code[i] || j < variable_list.size(); j++)
 		{
-			if (lexer_ed_code[i] == variable_list[j].code_name || "output" == lexer_ed_code[i])
+			if ("output" == lexer_ed_code[i] || lexer_ed_code[i] == variable_list[j].code_name)
 			{
 				// 保存先がアウトプットポート
 				bool output_port = false;
 				// アウトプットポート番号
 				std::string output_port_num = "";
-				if (lexer_ed_code[i] == variable_list[j].code_name)
+				if ("output" != lexer_ed_code[i])
 				{
 					one_assemblyL3.push_back(std::to_string(variable_list[j].after_number));
 				}
