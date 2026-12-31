@@ -18,7 +18,7 @@
 #include <commdlg.h>
 
 // CSVファイル読み込み
-std::vector<std::string> readCSV()
+bool readCSV(std::vector<std::string>& data)
 {
     wchar_t filename[MAX_PATH] = L"msa3_program.csv";
 
@@ -32,7 +32,11 @@ std::vector<std::string> readCSV()
     // ファイル選択
     if (!GetOpenFileNameW(&dialog))
     {
-        return {};
+        if (CommDlgExtendedError() != 0)
+        {
+            throw std::runtime_error("File selection failed");
+        }
+        return false;
     }
 
     // ファイルを開く
@@ -41,11 +45,9 @@ std::vector<std::string> readCSV()
 
     if (!file.is_open())
     {
-        std::cout << "読み込みエラー\n";
-        return {};
+        throw std::runtime_error("Cannot open input file");
     }
 
-    std::vector<std::string> data;
     std::string line;
 
     while (std::getline(file, line))
@@ -53,7 +55,11 @@ std::vector<std::string> readCSV()
         data.push_back(line);
     }
 
-    return data;
+    if (file.bad() || !file.eof())
+    {
+        throw std::runtime_error("Cannot read input file");
+    }
+    return true;
 }
 
 
@@ -262,7 +268,15 @@ std::string item_in_barrel(std::string signal_power)
 int main() try
 {
     // CSV読み込み
-    std::vector<std::string> input_data = readCSV();
+    std::vector<std::string> input_data;
+    if (!readCSV(input_data))
+    {
+        return 0;
+    }
+    if (input_data.empty())
+    {
+        throw std::invalid_argument("Empty CSV file");
+    }
     if (4 > input_data.size())
     {
         throw std::invalid_argument("Missing CSV header or ROM data");

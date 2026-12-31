@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <array>
 #include <sstream>
+#include <stdexcept>
 
 #include <windows.h>
 #include <commdlg.h>
@@ -16,7 +17,7 @@
 #include "Header.h"
 
 // CSVファイル読み込み
-std::vector<std::string> readCode()
+bool readCode(std::vector<std::string>& data)
 {
     wchar_t filename[MAX_PATH] = L"";
 
@@ -30,7 +31,11 @@ std::vector<std::string> readCode()
     // ファイル選択
     if (!GetOpenFileNameW(&dialog))
     {
-        return {};
+        if (CommDlgExtendedError() != 0)
+        {
+            throw std::runtime_error("File selection failed");
+        }
+        return false;
     }
 
     // ファイルを開く
@@ -39,11 +44,9 @@ std::vector<std::string> readCode()
 
     if (!file.is_open())
     {
-        std::cout << "読み込みエラー\n";
-        return {};
+        throw std::runtime_error("Cannot open input file");
     }
 
-    std::vector<std::string> data;
     std::string line;
 
     while (std::getline(file, line))
@@ -51,7 +54,11 @@ std::vector<std::string> readCode()
         data.push_back(line);
     }
 
-    return data;
+    if (file.bad() || !file.eof())
+    {
+        throw std::runtime_error("Cannot read input file");
+    }
+    return true;
 }
 
 // エラーログ書き込み
@@ -109,7 +116,11 @@ int main() try
     const std::string default_error_mes = error_mes;
 
     // mua1ソースコード読み込み
-    std::vector<std::string> input_data = readCode();
+    std::vector<std::string> input_data;
+    if (!readCode(input_data))
+    {
+        return 0;
+    }
 
     // 字句解析を行った後のコード
     std::vector<std::string> lexer_ed = lexer(input_data);
