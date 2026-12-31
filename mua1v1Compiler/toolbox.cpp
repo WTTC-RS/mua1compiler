@@ -1,0 +1,88 @@
+// 色んなcppファイルで使うと思う関数をまとめた道具箱
+// 各cppファイルで関数名が被るとまずいらしいから、各ファイルで使いそうな関数をここに書く
+
+#include <string>
+#include <stdexcept>
+
+#include "Header.h"
+
+// stringがintに変換可能ならtrueを返す
+bool string_to_int_check(std::string str)
+{
+	try {
+		int num = std::stoi(str);
+		return true;
+	}
+	catch (const std::invalid_argument& e) {
+		return false;
+	}
+}
+
+// 0~15を0~Fに変換する
+std::string four_bit_DEC_to_HEX(std::string dec)
+{
+    if ("0" == dec)
+    {
+        return "0";
+    }
+    else if ("1" == dec)
+    {
+        return "1";
+    }
+    else if ("2" == dec)
+    {
+        return "2";
+    }
+    else if ("3" == dec)
+    {
+        return "3";
+    }
+    else if ("4" == dec)
+    {
+        return "4";
+    }
+    else if ("5" == dec)
+    {
+        return "5";
+    }
+    else if ("6" == dec)
+    {
+        return "6";
+    }
+    else if ("7" == dec)
+    {
+        return "7";
+    }
+    else if ("8" == dec)
+    {
+        return "8";
+    }
+    else if ("9" == dec)
+    {
+        return "9";
+    }
+    else if ("10" == dec)
+    {
+        return "A";
+    }
+    else if ("11" == dec)
+    {
+        return "B";
+    }
+    else if ("12" == dec)
+    {
+        return "C";
+    }
+    else if ("13" == dec)
+    {
+        return "D";
+    }
+    else if ("14" == dec)
+    {
+        return "E";
+    }
+    else if ("15" == dec)
+    {
+        return "F";
+    }
+}

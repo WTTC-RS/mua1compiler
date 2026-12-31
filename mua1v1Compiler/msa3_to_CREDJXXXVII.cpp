@@ -1,0 +1,194 @@
+// 0~Fのcsvで書かれたmsa3のプログラムをCREDJXXXVIIのROMの形式に合う形の0~Fのcsvファイルに変換します
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <filesystem>
+#include <array>
+#include <sstream>
+
+#include <windows.h>
+#include <commdlg.h>
+
+#include "Header.h"
+
+// 0~Fを0000~1111に変換する
+std::array<int, 4> four_bit_HEX_to_BIN(std::string hex)
+{
+    if ("0" == hex)
+    {
+        return std::array<int, 4> { 0, 0, 0, 0 };
+    }
+    else if ("1" == hex)
+    {
+        return std::array<int, 4> { 0, 0, 0, 1 };
+    }
+    else if ("2" == hex)
+    {
+        return std::array<int, 4> { 0, 0, 1, 0 };
+    }
+    else if ("3" == hex)
+    {
+        return std::array<int, 4> { 0, 0, 1, 1 };
+    }
+    else if ("4" == hex)
+    {
+        return std::array<int, 4> { 0, 1, 0, 0 };
+    }
+    else if ("5" == hex)
+    {
+        return std::array<int, 4> { 0, 1, 0, 1 };
+    }
+    else if ("6" == hex)
+    {
+        return std::array<int, 4> { 0, 1, 1, 0 };
+    }
+    else if ("7" == hex)
+    {
+        return std::array<int, 4> { 0, 1, 1, 1 };
+    }
+    else if ("8" == hex)
+    {
+        return std::array<int, 4> { 1, 0, 0, 0 };
+    }
+    else if ("9" == hex)
+    {
+        return std::array<int, 4> { 1, 0, 0, 1 };
+    }
+    else if ("A" == hex)
+    {
+        return std::array<int, 4> { 1, 0, 1, 0 };
+    }
+    else if ("B" == hex)
+    {
+        return std::array<int, 4> { 1, 0, 1, 1 };
+    }
+    else if ("C" == hex)
+    {
+        return std::array<int, 4> { 1, 1, 0, 0 };
+    }
+    else if ("D" == hex)
+    {
+        return std::array<int, 4> { 1, 1, 0, 1 };
+    }
+    else if ("E" == hex)
+    {
+        return std::array<int, 4> { 1, 1, 1, 0 };
+    }
+    else if ("F" == hex)
+    {
+        return std::array<int, 4> { 1, 1, 1, 1 };
+    }
+}
+
+// 0~Fの16進数2桁から2進数8桁に変換する
+std::array<int, 8> one_byte_HEX_to_BIN(std::array<std::string, 2> hex)
+{
+    std::array<int, 4> hi = four_bit_HEX_to_BIN(hex[0]);
+    std::array<int, 4> low = four_bit_HEX_to_BIN(hex[1]);
+    std::array<int, 8> byte = { hi[0], hi[1], hi[2], hi[3], low[0], low[1], low[2], low[3] };
+    return byte;
+}
+
+
+// メイン処理
+std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data)
+{
+    // 新しいCSVに書き込む内容
+    std::vector<std::string> output_data;
+    output_data.push_back("0,0,0");
+    output_data.push_back("+X,+Z");
+    output_data.push_back("2,2,32");
+
+    // 出力する命令部分の行数
+    int output_line = input_data.size() / 2;
+    if (1 == input_data.size() % 2)
+    {
+        output_line += 1;
+    }
+
+    // 変換中のROM1行分の情報
+    std::array<int, 8> barrel = { 0, 0, 0, 0, 0, 0, 0, 0 };
+
+    // msa3命令を1Byteずつ2進数に変換して樽の信号強度を計算する
+    std::array<int, 8> one_byte_array = {};
+
+    // CREDJXXXVIIのROM1行の形に変換したstring
+    std::string rom_one_line;
+
+    // msa3をCREDJXXXVIIのROM形式に変換する
+    for (int i = 0; i < output_line; i++)
+    {
+        // 0始まりで偶数番目のmsa3命令をカンマで別要素の配列にする
+
+        std::string instruction = input_data[i * 2];
+        std::stringstream inst_stream(instruction);
+        std::string value;
+        std::vector<std::string> inst_vector;
+        while (std::getline(inst_stream, value, ','))
+        {
+            inst_vector.push_back(value);
+        }
+
+        // 0始まりで偶数番目のmsa3命令の上位8bitを barrel に書き込む
+
+        one_byte_array = one_byte_HEX_to_BIN({ inst_vector[0], inst_vector[1] });
+        barrel = one_byte_array;
+
+        // 0始まりで偶数番目のmsa3命令の下位8bitを barrel に書き込む
+
+        one_byte_array = one_byte_HEX_to_BIN({ inst_vector[2], inst_vector[3] });
+        for (int j = 0; j < 8; j++)
+        {
+            barrel[j] += one_byte_array[j] * 2;
+        }
+
+        // 0始まりで奇数番目のmsa3命令をカンマで別要素の配列にする
+
+        // 奇数番目の行が存在するか確認する
+        if ((1 != input_data.size() % 2) || (output_line != i + 1))
+        {
+            std::string instruction = input_data[i * 2 + 1];
+            std::stringstream inst_stream(instruction);
+            std::string value;
+            std::vector<std::string> inst_vector;
+            while (std::getline(inst_stream, value, ','))
+            {
+                inst_vector.push_back(value);
+            }
+
+            // 0始まりで奇数番目のmsa3命令の上位8bitを barrel に書き込む
+
+            one_byte_array = one_byte_HEX_to_BIN({ inst_vector[0], inst_vector[1] });
+            for (int j = 0; j < 8; j++)
+            {
+                barrel[j] += one_byte_array[j] * 4;
+            }
+
+            // 0始まりで奇数番目のmsa3命令の下位8bitを barrel に書き込む
+
+            one_byte_array = one_byte_HEX_to_BIN({ inst_vector[2], inst_vector[3] });
+            for (int j = 0; j < 8; j++)
+            {
+                barrel[j] += one_byte_array[j] * 8;
+            }
+        }
+
+        // 変換結果をCSVとして出力する output_data に追加していく
+
+        rom_one_line = "";
+        for (int j = 0; j < 8; j++)
+        {
+            rom_one_line += four_bit_DEC_to_HEX(std::to_string(barrel[j]));
+            // 最後のループではカンマを追加しない
+            if (7 != j)
+            {
+                rom_one_line += ',';
+            }
+        }
+        output_data.push_back(rom_one_line);
+    }
+
+    return output_data;
+}
