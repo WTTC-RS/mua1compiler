@@ -473,6 +473,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 		
 		// if�̏ꍇ
 
+		if (one_assemblyL3.empty() && "if" != lexer_ed_code[i] && "jump" != lexer_ed_code[i] && "label" != lexer_ed_code[i])
+		{
+			error_mes = "Unexpected token " + lexer_ed_code[i] + " " + lexer_ed_code[i + 1];
+			return {};
+		}
+
 		if ("if" == lexer_ed_code[i])
 		{
 			if (i + 2 < lexer_ed_code.size())
