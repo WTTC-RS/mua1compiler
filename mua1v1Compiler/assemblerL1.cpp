@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include <array>
+#include <stdexcept>
 
 #include "Header.h"
 
@@ -114,6 +115,10 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 			{
 				before_msa3.push_back({ "15", "7", assemblyL1[i][2], "" });
 			}
+			else
+			{
+				throw std::invalid_argument("Invalid branch condition");
+			}
 		}
 		else if ("jump" == assemblyL1[i][0])	// jump ジャンプするラベル
 		{
@@ -121,8 +126,15 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 		}
 		else if ("label" == assemblyL1[i][0])	// label ラベル番号
 		{
-			label_ROMaddress_list.push_back({ assemblyL1[i][1], i });
-			label_ROMaddress_list[label_ROMaddress_list.size() - 1].ROMaddress -= label_ROMaddress_list.size() - 1;
+			label_ROMaddress_list.push_back({ assemblyL1[i][1], static_cast<int>(before_msa3.size()) });
+		}
+		else
+		{
+			throw std::invalid_argument("Unknown instruction: " + assemblyL1[i][0]);
+		}
+		if (before_msa3.size() > 4096)
+		{
+			throw std::out_of_range("Program exceeds 12-bit ROM address space");
 		}
 	}
 
@@ -135,22 +147,23 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 			{
 				if (before_msa3[i][2] == label_ROMaddress_list[j].label)
 				{
-					before_msa3[i][2] = std::to_string(label_ROMaddress_list[j].ROMaddress / 16 / 16);
-					before_msa3[i][3] = "15"; // ジャンプアドレス用のレジスタには15番地を使用
-					// if命令の2つ手前にあるジャンプアドレス用即値命令にアドレスを入れる
-					// jump命令は1つ手前にあるジャンプアドレス用即値命令にアドレスを入れる
-					if ("8" != before_msa3[i][1])
+					const int address = label_ROMaddress_list[j].ROMaddress;
+					const int imm = i - ("8" == before_msa3[i][1] ? 1 : 2);
+					if (imm < 0 || "8" != before_msa3[imm][0] || "15" != before_msa3[imm][1] ||
+						address >= static_cast<int>(before_msa3.size()))
 					{
-						before_msa3[i - 2][2] = std::to_string(label_ROMaddress_list[j].ROMaddress / 16 % 16);
-						before_msa3[i - 2][3] = std::to_string(label_ROMaddress_list[j].ROMaddress % 16);
+						throw std::invalid_argument("Invalid jump address or address load");
 					}
-					else
-					{
-						before_msa3[i - 1][2] = std::to_string(label_ROMaddress_list[j].ROMaddress / 16 % 16);
-						before_msa3[i - 1][3] = std::to_string(label_ROMaddress_list[j].ROMaddress % 16);
-					}
+					before_msa3[i][2] = std::to_string(address / 256);
+					before_msa3[i][3] = "15";
+					before_msa3[imm][2] = std::to_string(address / 16 % 16);
+					before_msa3[imm][3] = std::to_string(address % 16);
 					break;
 				}
+			}
+			if (before_msa3[i][3].empty())
+			{
+				throw std::invalid_argument("Unknown jump label");
 			}
 		}
 	}
