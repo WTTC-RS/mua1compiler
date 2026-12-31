@@ -328,7 +328,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 	{
 		// 最初に入れる自分の次のブロック番号(次のブロックが存在しない場合は-1)
 		int next_block_num = -1;
-		if (i < asmL2_block_list.size() - 1)
+		if (i < asmL2_block_list.size() - 1 && "jump" != asmL2_block_list[i].instruction.back().instruction[0])
 		{
 			asmL2_block_list[i].out_block_num.push_back(i + 1);
 			next_block_num = i + 1;
