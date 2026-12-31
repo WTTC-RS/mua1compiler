@@ -175,6 +175,10 @@ std::vector<std::string> comma_separate(std::string STR)
     {
         v.push_back(value);
     }
+    if (!STR.empty() && STR.back() == ',')
+    {
+        v.push_back("");
+    }
     return v;
 }
 
@@ -254,9 +258,9 @@ int main() try
 {
     // CSV“Ç‚İ‚İ
     std::vector<std::string> input_data = readCSV();
-    if (3 > input_data.size())
+    if (4 > input_data.size())
     {
-        return 0;
+        throw std::invalid_argument("Missing CSV header or ROM data");
     }
 
     // mcfunction‚É‘‚«‚Ş“à—e
@@ -268,7 +272,7 @@ int main() try
     std::vector<std::string> HEADER2 = comma_separate(input_data[2]);
     if (3 != HEADER0.size() || 2 != HEADER1.size() || 3 != HEADER2.size())
     {
-        return 0;
+        throw std::invalid_argument("Invalid CSV header field count");
     }
 
     // “Ç‚ñ‚¾“à—e‚ª‚¨‚©‚µ‚¯‚ê‚ÎI—¹
@@ -280,7 +284,7 @@ int main() try
         }
         else
         {
-            return 0;
+            throw std::invalid_argument("Invalid starting coordinate");
         }
     }
     for (int i = 0; i < 2; i++)
@@ -291,7 +295,7 @@ int main() try
         }
         else
         {
-            return 0;
+            throw std::invalid_argument("Invalid direction");
         }
     }
     for (int i = 0; i < 3; i++)
@@ -302,7 +306,7 @@ int main() try
         }
         else
         {
-            return 0;
+            throw std::invalid_argument("Invalid step or wrap count");
         }
     }
 
@@ -358,7 +362,7 @@ int main() try
         rom_line = comma_separate(input_data[i]);
         if (8 != rom_line.size())
         {
-            return 0;
+            throw std::invalid_argument("Expected eight hexadecimal digits in ROM row");
         }
         for (int j = 0; j < 8; j++)
         {
