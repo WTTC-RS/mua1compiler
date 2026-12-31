@@ -100,7 +100,7 @@ void writeCSV(const std::vector<std::string>& data)
 }
 
 
-int main()
+int main() try
 {
     // エラーメッセージを入れる
     std::string error_mes = "エラーはありません";
@@ -139,4 +139,10 @@ int main()
     writeCSV(CREDJXXXVII_program);
 
     return 0;
+}
+catch (const std::exception& e)
+{
+    writeERROR(e.what());
+    std::cerr << e.what() << "\n";
+    return 1;
 }

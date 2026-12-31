@@ -11,6 +11,7 @@
 #include <filesystem>
 #include <array>
 #include <sstream>
+#include <stdexcept>
 
 #include <windows.h>
 #include <commdlg.h>
@@ -240,11 +241,12 @@ std::string item_in_barrel(std::string signal_power)
     {
         return "64";
     }
+    throw std::invalid_argument("Invalid signal power: " + signal_power);
 }
 
 
 // ƒƒCƒ“ˆ—
-int main()
+int main() try
 {
     // CSV“Ç‚İ‚İ
     std::vector<std::string> input_data = readCSV();
@@ -375,4 +377,9 @@ int main()
     writeCSV(output_data);
 
     return 0;
+}
+catch (const std::exception& e)
+{
+    std::cerr << e.what() << "\n";
+    return 1;
 }

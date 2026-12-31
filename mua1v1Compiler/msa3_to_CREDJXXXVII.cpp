@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <array>
 #include <sstream>
+#include <stdexcept>
 
 #include <windows.h>
 #include <commdlg.h>
@@ -80,6 +81,7 @@ std::array<int, 4> four_bit_HEX_to_BIN(std::string hex)
     {
         return std::array<int, 4> { 1, 1, 1, 1 };
     }
+    throw std::invalid_argument("Invalid 4-bit hexadecimal value: " + hex);
 }
 
 // 0~F‚Ì16i”2Œ…‚©‚ç2i”8Œ…‚É•ÏŠ·‚·‚é

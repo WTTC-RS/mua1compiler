@@ -89,4 +89,5 @@ std::string four_bit_DEC_to_HEX(std::string dec)
     {
         return "F";
     }
+    throw std::invalid_argument("Invalid 4-bit decimal value: " + dec);
 }
