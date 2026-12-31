@@ -35,6 +35,11 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 	// 変数番号-1はゼロレジスタを意味するので全てのレジスタの配列の先頭に-1を追加する
 	for (int i = 0; i < assemblyL2.size(); i++)
 	{
+		if (assemblyL2[i].size() < 3 || assemblyL2[i][1].size() != 14 || assemblyL2[i][2].size() != 14)
+		{
+			throw std::invalid_argument("Invalid register layout");
+		}
+		check_instruction_size(assemblyL2[i][0]);
 		assemblyL2[i][1].insert(assemblyL2[i][1].begin(), "-1");
 		assemblyL2[i][2].insert(assemblyL2[i][2].begin(), "-1");
 	}

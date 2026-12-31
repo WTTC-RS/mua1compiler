@@ -33,6 +33,7 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 	// assemblyL1からラベルだけ分離してbefore_msa3に入れる
 	for (int i = 0; i < assemblyL1.size(); i++)
 	{
+		check_instruction_size(assemblyL1[i]);
 		if ("add" == assemblyL1[i][0])	// add 保存レジスタ 対象レジスタA 対象レジスタB
 		{
 			before_msa3.push_back({ "0", assemblyL1[i][1], assemblyL1[i][2], assemblyL1[i][3] });

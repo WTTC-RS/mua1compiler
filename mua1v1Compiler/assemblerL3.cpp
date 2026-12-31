@@ -290,6 +290,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 	// ジャンプ系の命令とlabelで別のブロックに分割する
 	for (int i = 0; i < assemblyL2.size(); i++)
 	{
+		check_instruction_size(assemblyL2[i]);
 		if ("if" == assemblyL2[i][0] || "jump" == assemblyL2[i][0])
 		{
 			asmL2_block.instruction.push_back(inst_info{ assemblyL2[i], { "", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" }, { "", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" } });
