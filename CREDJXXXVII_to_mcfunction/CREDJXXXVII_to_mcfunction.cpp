@@ -1,0 +1,378 @@
+// CREDJXXXVII_to_mcfunction.cpp : This file contains the 'main' function. Program execution begins and ends there.
+//
+// 0~Fのcsvで書かれたCREDJXXXVIIのプログラムを樽として設置できるmcfunctionファイルに変換します
+
+
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+#include <filesystem>
+#include <array>
+#include <sstream>
+
+#include <windows.h>
+#include <commdlg.h>
+
+// CSVファイル読み込み
+std::vector<std::string> readCSV()
+{
+    wchar_t filename[MAX_PATH] = L"msa3_program.csv";
+
+    OPENFILENAMEW dialog{};
+    dialog.lStructSize = sizeof(dialog);
+    dialog.lpstrFile = filename;
+    dialog.nMaxFile = MAX_PATH;
+    dialog.lpstrFilter = L"CSVファイル (*.csv)\0*.csv\0";
+    dialog.Flags = OFN_FILEMUSTEXIST;
+
+    // ファイル選択
+    if (!GetOpenFileNameW(&dialog))
+    {
+        return {};
+    }
+
+    // ファイルを開く
+    std::ifstream file;
+    file.open(filename);
+
+    if (!file.is_open())
+    {
+        std::cout << "読み込みエラー\n";
+        return {};
+    }
+
+    std::vector<std::string> data;
+    std::string line;
+
+    while (std::getline(file, line))
+    {
+        data.push_back(line);
+    }
+
+    return data;
+}
+
+
+// CSVファイル書き込み
+void writeCSV(const std::vector<std::string>& data)
+{
+    wchar_t filename[MAX_PATH] = L"romcode.mcfunction";
+
+    OPENFILENAMEW dialog{};
+    dialog.lStructSize = sizeof(dialog);
+    dialog.lpstrFile = filename;
+    dialog.nMaxFile = MAX_PATH;
+    dialog.lpstrFilter = L"mcfunctionファイル (*.mcfunction)\0*.mcfunction\0";
+    dialog.lpstrDefExt = L"mcfunction";
+    dialog.Flags = OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT;
+
+    // 保存先選択
+    if (!GetSaveFileNameW(&dialog))
+    {
+        return;
+    }
+
+    // ファイルを開く
+    std::ofstream file;
+    file.open(filename);
+
+    if (!file.is_open())
+    {
+        std::cout << "保存エラー\n";
+        return;
+    }
+
+    for (const auto& line : data)
+    {
+        file << line << '\n';
+    }
+}
+
+// stringがintに変換可能ならtrueを返す
+bool string_to_int_check(std::string str)
+{
+    try {
+        int num = std::stoi(str);
+        return true;
+    }
+    catch (const std::invalid_argument& e) {
+        return false;
+    }
+}
+
+// 座標計算
+std::array<int, 2> pos_calculation(int line_number, std::string first_direction, int first_direction_limit, std::string second_direction, int x_start, int x_step_move, int z_start, int z_step_move)
+{
+    int first_direction_step = line_number % first_direction_limit;
+    int second_direction_step = line_number / first_direction_limit;
+    int x_pos = 0;
+    int z_pos = 0;
+    if ("+X" == first_direction)
+    {
+        x_pos = x_start + x_step_move * first_direction_step;
+        if ("+Z" == second_direction)
+        {
+            z_pos = z_start + z_step_move * second_direction_step;
+        }
+        else if ("-Z" == second_direction)
+        {
+            z_pos = z_start - z_step_move * second_direction_step;
+        }
+    }
+    else if ("-X" == first_direction)
+    {
+        x_pos = x_start - x_step_move * first_direction_step;
+        if ("+Z" == second_direction)
+        {
+            z_pos = z_start + z_step_move * second_direction_step;
+        }
+        else if ("-Z" == second_direction)
+        {
+            z_pos = z_start - z_step_move * second_direction_step;
+        }
+    }
+    else if ("+Z" == first_direction)
+    {
+        z_pos = z_start + z_step_move * first_direction_step;
+        if ("+X" == second_direction)
+        {
+            x_pos = x_start + x_step_move * second_direction_step;
+        }
+        else if ("-X" == second_direction)
+        {
+            x_pos = x_start - x_step_move * second_direction_step;
+        }
+    }
+    else if ("-Z" == first_direction)
+    {
+        z_pos = z_start - z_step_move * first_direction_step;
+        if ("+X" == second_direction)
+        {
+            x_pos = x_start + x_step_move * second_direction_step;
+        }
+        else if ("-X" == second_direction)
+        {
+            x_pos = x_start - x_step_move * second_direction_step;
+        }
+    }
+    return std::array<int, 2> {x_pos, z_pos};
+}
+
+// string をカンマの所で別要素の array にする
+std::vector<std::string> comma_separate(std::string STR)
+{
+    std::stringstream inst_STR(STR);
+    std::string value;
+    std::vector<std::string> v;
+    while (std::getline(inst_STR, value, ','))
+    {
+        v.push_back(value);
+    }
+    return v;
+}
+
+// 樽の中のアイテムの数を計算する
+std::string item_in_barrel(std::string signal_power)
+{
+    if ("0" == signal_power)
+    {
+        return "0";
+    }
+    else if ("1" == signal_power)
+    {
+        return "4";
+    }
+    else if ("2" == signal_power)
+    {
+        return "8";
+    }
+    else if ("3" == signal_power)
+    {
+        return "12";
+    }
+    else if ("4" == signal_power)
+    {
+        return "17";
+    }
+    else if ("5" == signal_power)
+    {
+        return "21";
+    }
+    else if ("6" == signal_power)
+    {
+        return "25";
+    }
+    else if ("7" == signal_power)
+    {
+        return "29";
+    }
+    else if ("8" == signal_power)
+    {
+        return "34";
+    }
+    else if ("9" == signal_power)
+    {
+        return "38";
+    }
+    else if ("A" == signal_power)
+    {
+        return "42";
+    }
+    else if ("B" == signal_power)
+    {
+        return "46";
+    }
+    else if ("C" == signal_power)
+    {
+        return "51";
+    }
+    else if ("D" == signal_power)
+    {
+        return "55";
+    }
+    else if ("E" == signal_power)
+    {
+        return "60";
+    }
+    else if ("F" == signal_power)
+    {
+        return "64";
+    }
+}
+
+
+// メイン処理
+int main()
+{
+    // CSV読み込み
+    std::vector<std::string> input_data = readCSV();
+    if (3 > input_data.size())
+    {
+        return 0;
+    }
+
+    // mcfunctionに書き込む内容
+    std::vector<std::string> output_data;
+
+    // プログラムファイルの先頭の設定値を読み込み
+    std::vector<std::string> HEADER0 = comma_separate(input_data[0]);
+    std::vector<std::string> HEADER1 = comma_separate(input_data[1]);
+    std::vector<std::string> HEADER2 = comma_separate(input_data[2]);
+    if (3 != HEADER0.size() || 2 != HEADER1.size() || 3 != HEADER2.size())
+    {
+        return 0;
+    }
+
+    // 読んだ内容がおかしければ終了
+    for (int i = 0; i < 3; i++)
+    {
+        if (string_to_int_check(HEADER0[i]))
+        {
+            continue;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    for (int i = 0; i < 2; i++)
+    {
+        if ("+X" == HEADER1[i] || "-X" == HEADER1[i] || "+Z" == HEADER1[i] || "-Z" == HEADER1[i])
+        {
+            continue;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    for (int i = 0; i < 3; i++)
+    {
+        if (string_to_int_check(HEADER2[i]))
+        {
+            continue;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    // X開始座標
+    int x_start_pos = std::stoi(HEADER0[0]);
+
+    // Y開始座標
+    int y_start_pos = std::stoi(HEADER0[1]);
+
+    // Z開始座標
+    int z_start_pos = std::stoi(HEADER0[2]);
+
+    // 最初に伸ばす方角
+    std::string first_direction = HEADER1[0];
+
+    // 折り返す方角
+    std::string second_direction = HEADER1[1];
+
+    // xの樽の移動距離
+    int x_step_move = std::stoi(HEADER2[0]);
+
+    // zの樽の移動距離
+    int z_step_move = std::stoi(HEADER2[1]);
+
+    // 折り返すまでの樽数
+    int limit_step = std::stoi(HEADER2[2]);
+
+    // 今から変換する行の内容
+    std::vector<std::string> rom_line;
+
+    // y座標の計算結果を入れる
+    int y_pos;
+
+    // 樽に入れるアイテムの数
+    std::string barrel_item;
+
+    // 変換後のコマンドを入れてく
+    std::string output_command;
+
+
+    // 内容を表示
+    std::cout << "読み込んだCREDJXXXVIIプログラムファイル\n";
+    for (const auto& line : input_data)
+    {
+        std::cout << line << '\n';
+    }
+
+
+    // mcfunctionに変換
+    for (int i = 3; i < input_data.size(); i++)
+    {
+        std::array<int, 2> x_z_pos = pos_calculation(i - 3, first_direction, limit_step, second_direction, x_start_pos, x_step_move, z_start_pos, z_step_move);
+        rom_line = comma_separate(input_data[i]);
+        if (8 != rom_line.size())
+        {
+            return 0;
+        }
+        for (int j = 0; j < 8; j++)
+        {
+            y_pos = y_start_pos - j * 2;
+            output_data.push_back("setblock " + std::to_string(x_z_pos[0]) + " " + std::to_string(y_pos) + " " + std::to_string(x_z_pos[1]) + " minecraft:air");
+
+            barrel_item = item_in_barrel(rom_line[j]);
+            output_command = "setblock " + std::to_string(x_z_pos[0]) + " " + std::to_string(y_pos) + " " + std::to_string(x_z_pos[1]) + " minecraft:barrel{Items:[";
+            for (int k = 0; k < 27; k++)
+            {
+                output_command += "{Slot:" + std::to_string(k) + "b,id:\"minecraft:redstone\",Count:" + barrel_item + "b},";
+            }
+            output_command += "]}";
+            output_data.push_back(output_command);
+        }
+    }
+
+
+    // CSV保存
+    writeCSV(output_data);
+
+    return 0;
+}
