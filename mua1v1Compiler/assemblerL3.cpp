@@ -246,8 +246,8 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 			if (not_existence)
 			{
-				auto max_register_priority = max_element(register_priority.begin(), register_priority.end());
-				int index = distance(register_priority.begin(), max_register_priority);
+				auto max_register_priority = std::max_element(register_priority.begin(), register_priority.end());
+				int index = std::distance(register_priority.begin(), max_register_priority);
 				asmL2_block.instruction[i].after_exe_reg[index] = before_required_variable[j];
 				register_priority[index] = -1.0;
 			}
@@ -266,8 +266,8 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 			if (not_existence)
 			{
-				auto max_register_priority = max_element(register_priority.begin(), register_priority.end());
-				int index = distance(register_priority.begin(), max_register_priority);
+				auto max_register_priority = std::max_element(register_priority.begin(), register_priority.end());
+				int index = std::distance(register_priority.begin(), max_register_priority);
 				asmL2_block.instruction[i].after_exe_reg[index] = after_required_variable[j];
 				register_priority[index] = -1.0;
 			}
@@ -439,8 +439,8 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 				{
 					continue;
 				}
-				auto max_register_count = max_element(registers_content_list[k].register_match_count.begin(), registers_content_list[k].register_match_count.end());
-				int max_register_count_index = distance(registers_content_list[k].register_match_count.begin(), max_register_count);
+				auto max_register_count = std::max_element(registers_content_list[k].register_match_count.begin(), registers_content_list[k].register_match_count.end());
+				int max_register_count_index = std::distance(registers_content_list[k].register_match_count.begin(), max_register_count);
 				asmL2_block_list[j].instruction[0].before_exe_reg[k] = registers_content_list[k].variable_number[max_register_count_index];
 			}
 		}
