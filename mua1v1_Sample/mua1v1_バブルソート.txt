@@ -1,0 +1,183 @@
+// I/Oポートをそれぞれ16ポート使ってバブルソートを行う
+// ポート0が最大、ポート15が最小になるようにする
+
+// インプット
+var0 = input 0
+var1 = input 1
+var2 = input 2
+var3 = input 3
+var4 = input 4
+var5 = input 5
+var6 = input 6
+var7 = input 7
+var8 = input 8
+var9 = input 9
+var10 = input 10
+var11 = input 11
+var12 = input 12
+var13 = input 13
+var14 = input 14
+var15 = input 15
+
+// アウトプットポート初期化
+output 0 = var0
+output 1 = var1
+output 2 = var2
+output 3 = var3
+output 4 = var4
+output 5 = var5
+output 6 = var6
+output 7 = var7
+output 8 = var8
+output 9 = var9
+output 10 = var10
+output 11 = var11
+output 12 = var12
+output 13 = var13
+output 14 = var14
+output 15 = var15
+
+// 繰り返し用
+label loop
+
+// 変更があったら1、なければ0のまま
+change = 0
+
+// ソートを行う
+if var0 >= var1 not_swap_0_1
+temporary = var0
+var0 = var1
+var1 = temporary
+output 0 = var0
+output 1 = var1
+change = 1
+label not_swap_0_1
+
+if var1 >= var2 not_swap_1_2
+temporary = var1
+var1 = var2
+var2 = temporary
+output 1 = var1
+output 2 = var2
+change = 1
+label not_swap_1_2
+
+if var2 >= var3 not_swap_2_3
+temporary = var2
+var2 = var3
+var3 = temporary
+output 2 = var2
+output 3 = var3
+change = 1
+label not_swap_2_3
+
+if var3 >= var4 not_swap_3_4
+temporary = var3
+var3 = var4
+var4 = temporary
+output 3 = var3
+output 4 = var4
+change = 1
+label not_swap_3_4
+
+if var4 >= var5 not_swap_4_5
+temporary = var4
+var4 = var5
+var5 = temporary
+output 4 = var4
+output 5 = var5
+change = 1
+label not_swap_4_5
+
+if var5 >= var6 not_swap_5_6
+temporary = var5
+var5 = var6
+var6 = temporary
+output 5 = var5
+output 6 = var6
+change = 1
+label not_swap_5_6
+
+if var6 >= var7 not_swap_6_7
+temporary = var6
+var6 = var7
+var7 = temporary
+output 6 = var6
+output 7 = var7
+change = 1
+label not_swap_6_7
+
+if var7 >= var8 not_swap_7_8
+temporary = var7
+var7 = var8
+var8 = temporary
+output 7 = var7
+output 8 = var8
+change = 1
+label not_swap_7_8
+
+if var8 >= var9 not_swap_8_9
+temporary = var8
+var8 = var9
+var9 = temporary
+output 8 = var8
+output 9 = var9
+change = 1
+label not_swap_8_9
+
+if var9 >= var10 not_swap_9_10
+temporary = var9
+var9 = var10
+var10 = temporary
+output 9 = var9
+output 10 = var10
+change = 1
+label not_swap_9_10
+
+if var10 >= var11 not_swap_10_11
+temporary = var10
+var10 = var11
+var11 = temporary
+output 10 = var10
+output 11 = var11
+change = 1
+label not_swap_10_11
+
+if var11 >= var12 not_swap_11_12
+temporary = var11
+var11 = var12
+var12 = temporary
+output 11 = var11
+output 12 = var12
+change = 1
+label not_swap_11_12
+
+if var12 >= var13 not_swap_12_13
+temporary = var12
+var12 = var13
+var13 = temporary
+output 12 = var12
+output 13 = var13
+change = 1
+label not_swap_12_13
+
+if var13 >= var14 not_swap_13_14
+temporary = var13
+var13 = var14
+var14 = temporary
+output 13 = var13
+output 14 = var14
+change = 1
+label not_swap_13_14
+
+if var14 >= var15 not_swap_14_15
+temporary = var14
+var14 = var15
+var15 = temporary
+output 14 = var14
+output 15 = var15
+change = 1
+label not_swap_14_15
+
+// 入れ替えが発生していたらまだ繰り返す
+if change != 0 loop

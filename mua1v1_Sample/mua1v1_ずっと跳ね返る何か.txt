@@ -1,0 +1,67 @@
+// インプットポートの値を上限として0と上限を行ったり来たりします
+// インプットポート0と1が入力で、アウトプットポート0と1から出力されます
+// この2つをX座標とY座標としてディスプレイに繋げるとずっと跳ね返る何かを動かせます
+
+// 現在のX座標
+X_position = 1
+
+// 現在のXの向き(0なら+1、1なら-1)
+X_direction = 0
+
+// インプットしたXの上限
+X_limit = input 0
+
+// 現在のY座標
+Y_position = 1
+
+// 現在のYの向き(0なら+1、1なら-1)
+Y_direction = 0
+
+// インプットしたYの上限
+Y_limit = input 1
+
+
+// ループ用ラベル
+label loop
+
+// X座標が0なら向きを+1を意味する0にする
+if 0 != X_position x_not_zero
+X_direction = 0
+label x_not_zero
+
+// X座標が上限以上なら向きを-1を意味する1にする
+if X_position < X_limit x_not_limit
+X_direction = 1
+label x_not_limit
+
+// Xを移動させる
+if 1 == X_direction x_decrement
+X_position = X_position + 1
+jump x_increment
+label x_decrement
+X_position = X_position - 1
+label x_increment
+
+// ここからY座標も同様に処理を行う
+
+if 0 != Y_position y_not_zero
+Y_direction = 0
+label y_not_zero
+
+if Y_position < Y_limit y_not_limit
+Y_direction = 1
+label y_not_limit
+
+if 1 == Y_direction y_decrement
+Y_position = Y_position + 1
+jump y_increment
+label y_decrement
+Y_position = Y_position - 1
+label y_increment
+
+// アウトプット
+output 0 = X_position
+output 1 = Y_position
+
+// ループ
+jump loop

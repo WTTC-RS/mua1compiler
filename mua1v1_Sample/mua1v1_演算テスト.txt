@@ -1,0 +1,38 @@
+// インプットポート0と1の入力に対してmua1v1で使用可能なすべての演算を行い出力する
+
+// インプット
+a = input 0
+b = input 1
+
+// 加算
+output 0 = a + b
+
+// 減算
+output 1 = a - b
+
+// 乗算
+output 2 = a * b
+
+// 除算(商)
+output 3 = a / b
+
+// 除算(余り)
+output 4 = a % b
+
+// or
+output 5 = a or b
+
+// nor
+output 6 = a nor b
+
+// xor
+output 7 = a xor b
+
+// xnor
+output 8 = a xnor b
+
+// and
+output 9 = a and b
+
+// nand
+output 10 = a nand b

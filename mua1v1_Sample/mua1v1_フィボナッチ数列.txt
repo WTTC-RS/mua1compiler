@@ -1,0 +1,294 @@
+// 8bitの変数のみでソフトウェア的に128bit分のフィボナッチ数列を求めます
+
+// 最新の結果
+new_0 = 0
+new_1 = 0
+new_2 = 0
+new_3 = 0
+new_4 = 0
+new_5 = 0
+new_6 = 0
+new_7 = 0
+new_8 = 0
+new_9 = 0
+new_10 = 0
+new_11 = 0
+new_12 = 0
+new_13 = 0
+new_14 = 0
+new_15 = 0
+
+// 1つ前の結果
+old1_0 = 1
+old1_1 = 0
+old1_2 = 0
+old1_3 = 0
+old1_4 = 0
+old1_5 = 0
+old1_6 = 0
+old1_7 = 0
+old1_8 = 0
+old1_9 = 0
+old1_10 = 0
+old1_11 = 0
+old1_12 = 0
+old1_13 = 0
+old1_14 = 0
+old1_15 = 0
+
+// 2つ前の結果
+old2_0 = 0
+old2_1 = 0
+old2_2 = 0
+old2_3 = 0
+old2_4 = 0
+old2_5 = 0
+old2_6 = 0
+old2_7 = 0
+old2_8 = 0
+old2_9 = 0
+old2_10 = 0
+old2_11 = 0
+old2_12 = 0
+old2_13 = 0
+old2_14 = 0
+old2_15 = 0
+
+// ループ用ラベル
+label loop
+
+// ここから下の位からの桁上げをソフトウェア的に再現しながら計算
+
+carry_check = 0
+new_0 = old1_0 + old2_0
+// 仮にオーバーフローした場合、256が引かれた結果になるけど、足されるのは最大255なので必ず加算前より小さい値になるからそれでキャリーを検知する
+if new_0 >= old1_0 carry_off_0_0
+carry_check = 1
+label carry_off_0_0
+carry = carry_check
+
+carry_check = 0
+temporary = old1_1 + old2_1
+if temporary >= old1_1 carry_off_1_0
+carry_check = 1
+label carry_off_1_0
+new_1 = temporary + carry
+if new_1 >= temporary carry_off_1_1
+carry_check = 1
+label carry_off_1_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_2 + old2_2
+if temporary >= old1_2 carry_off_2_0
+carry_check = 1
+label carry_off_2_0
+new_2 = temporary + carry
+if new_2 >= temporary carry_off_2_1
+carry_check = 1
+label carry_off_2_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_3 + old2_3
+if temporary >= old1_3 carry_off_3_0
+carry_check = 1
+label carry_off_3_0
+new_3 = temporary + carry
+if new_3 >= temporary carry_off_3_1
+carry_check = 1
+label carry_off_3_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_4 + old2_4
+if temporary >= old1_4 carry_off_4_0
+carry_check = 1
+label carry_off_4_0
+new_4 = temporary + carry
+if new_4 >= temporary carry_off_4_1
+carry_check = 1
+label carry_off_4_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_5 + old2_5
+if temporary >= old1_5 carry_off_5_0
+carry_check = 1
+label carry_off_5_0
+new_5 = temporary + carry
+if new_5 >= temporary carry_off_5_1
+carry_check = 1
+label carry_off_5_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_6 + old2_6
+if temporary >= old1_6 carry_off_6_0
+carry_check = 1
+label carry_off_6_0
+new_6 = temporary + carry
+if new_6 >= temporary carry_off_6_1
+carry_check = 1
+label carry_off_6_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_7 + old2_7
+if temporary >= old1_7 carry_off_7_0
+carry_check = 1
+label carry_off_7_0
+new_7 = temporary + carry
+if new_7 >= temporary carry_off_7_1
+carry_check = 1
+label carry_off_7_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_8 + old2_8
+if temporary >= old1_8 carry_off_8_0
+carry_check = 1
+label carry_off_8_0
+new_8 = temporary + carry
+if new_8 >= temporary carry_off_8_1
+carry_check = 1
+label carry_off_8_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_9 + old2_9
+if temporary >= old1_9 carry_off_9_0
+carry_check = 1
+label carry_off_9_0
+new_9 = temporary + carry
+if new_9 >= temporary carry_off_9_1
+carry_check = 1
+label carry_off_9_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_10 + old2_10
+if temporary >= old1_10 carry_off_10_0
+carry_check = 1
+label carry_off_10_0
+new_10 = temporary + carry
+if new_10 >= temporary carry_off_10_1
+carry_check = 1
+label carry_off_10_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_11 + old2_11
+if temporary >= old1_11 carry_off_11_0
+carry_check = 1
+label carry_off_11_0
+new_11 = temporary + carry
+if new_11 >= temporary carry_off_11_1
+carry_check = 1
+label carry_off_11_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_12 + old2_12
+if temporary >= old1_12 carry_off_12_0
+carry_check = 1
+label carry_off_12_0
+new_12 = temporary + carry
+if new_12 >= temporary carry_off_12_1
+carry_check = 1
+label carry_off_12_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_13 + old2_13
+if temporary >= old1_13 carry_off_13_0
+carry_check = 1
+label carry_off_13_0
+new_13 = temporary + carry
+if new_13 >= temporary carry_off_13_1
+carry_check = 1
+label carry_off_13_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_14 + old2_14
+if temporary >= old1_14 carry_off_14_0
+carry_check = 1
+label carry_off_14_0
+new_14 = temporary + carry
+if new_14 >= temporary carry_off_14_1
+carry_check = 1
+label carry_off_14_1
+carry = carry_check
+
+carry_check = 0
+temporary = old1_15 + old2_15
+if temporary >= old1_15 carry_off_15_0
+carry_check = 1
+label carry_off_15_0
+new_15 = temporary + carry
+if new_15 >= temporary carry_off_15_1
+carry_check = 1
+label carry_off_15_1
+carry = carry_check
+
+// 最後のbitを超えたらプログラム終了
+if carry == 1 finish
+
+// アウトプット
+output 0 = new_0
+output 1 = new_1
+output 2 = new_2
+output 3 = new_3
+output 4 = new_4
+output 5 = new_5
+output 6 = new_6
+output 7 = new_7
+output 8 = new_8
+output 9 = new_9
+output 10 = new_10
+output 11 = new_11
+output 12 = new_12
+output 13 = new_13
+output 14 = new_14
+output 15 = new_15
+
+// 新しい結果を1つ前の変数に移動
+old2_0 = old1_0
+old2_1 = old1_1
+old2_2 = old1_2
+old2_3 = old1_3
+old2_4 = old1_4
+old2_5 = old1_5
+old2_6 = old1_6
+old2_7 = old1_7
+old2_8 = old1_8
+old2_9 = old1_9
+old2_10 = old1_10
+old2_11 = old1_11
+old2_12 = old1_12
+old2_13 = old1_13
+old2_14 = old1_14
+old2_15 = old1_15
+
+old1_0 = new_0
+old1_1 = new_1
+old1_2 = new_2
+old1_3 = new_3
+old1_4 = new_4
+old1_5 = new_5
+old1_6 = new_6
+old1_7 = new_7
+old1_8 = new_8
+old1_9 = new_9
+old1_10 = new_10
+old1_11 = new_11
+old1_12 = new_12
+old1_13 = new_13
+old1_14 = new_14
+old1_15 = new_15
+
+// ループ
+jump loop
+
+label finish
