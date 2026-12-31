@@ -266,6 +266,10 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 					break;
 				}
 			}
+			if (calculation_inst.empty() || "sub" != calculation_inst[0])
+			{
+				throw std::runtime_error("Missing comparison before branch");
+			}
 			// 条件用演算命令をジャンプ命令の1つ前に配置しなおす
 			complete_assemblyL1.insert(complete_assemblyL1.begin() + i - 1, calculation_inst);
 			// ジャンプアドレス用即値命令を条件用演算命令の1つ前に追加する
