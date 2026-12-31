@@ -134,7 +134,7 @@ int main() try
         std::cout << "エラーが発生しました\n";
         std::cout << "エラー内容 : " + error_mes + "\n";
 
-        return 0;
+        return 1;
     }
 
     std::vector<std::vector<std::vector<std::string>>> assemblyL2 = assemblerL3(assemblyL3);
