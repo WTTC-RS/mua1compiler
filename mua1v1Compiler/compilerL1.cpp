@@ -565,6 +565,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				error_mes = lexer_ed_code[i] + " ‚Í³‚µ‚¢”äŠr‹L†‚Å‚Í‚ ‚è‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
 				return {};
 			}
+			const std::string& comparison = lexer_ed_code[i];
 			if (i + 2 < lexer_ed_code.size())
 			{
 				i += 2;
@@ -658,32 +659,32 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				return {};
 			}
 
-			if ("==" == lexer_ed_code[i - 4])
+			if ("==" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "z", one_assemblyL3[2] });
 			}
-			else if ("!=" == lexer_ed_code[i - 4])
+			else if ("!=" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "nz", one_assemblyL3[2] });
 			}
-			else if (">" == lexer_ed_code[i - 4])
+			else if (">" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[1], one_assemblyL3[0] });
 				complete_assemblyL3.push_back({ "if", "nc", one_assemblyL3[2] });
 			}
-			else if (">=" == lexer_ed_code[i - 4])
+			else if (">=" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "c", one_assemblyL3[2] });
 			}
-			else if ("<" == lexer_ed_code[i - 4])
+			else if ("<" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "nc", one_assemblyL3[2] });
 			}
-			else if ("<=" == lexer_ed_code[i - 4])
+			else if ("<=" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[1], one_assemblyL3[0] });
 				complete_assemblyL3.push_back({ "if", "c", one_assemblyL3[2] });
