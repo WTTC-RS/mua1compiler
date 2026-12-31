@@ -337,6 +337,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					i -= 2;
 					break;
 				}
+				const std::string& operation = lexer_ed_code[i];
 				if (i + 2 < lexer_ed_code.size())
 				{
 					i += 2;
@@ -405,47 +406,47 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					error_mes = "変数名が無効です。変数を初期化してから使用してください。場所は" + lexer_ed_code[i + 1] + "です。";
 					return {};
 				}
-				if ("+" == lexer_ed_code[i - 2])
+				if ("+" == operation)
 				{
 					complete_assemblyL3.push_back({ "add", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("-" == lexer_ed_code[i - 2])
+				else if ("-" == operation)
 				{
 					complete_assemblyL3.push_back({ "sub", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("*" == lexer_ed_code[i - 2])
+				else if ("*" == operation)
 				{
 					complete_assemblyL3.push_back({ "mul", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("/" == lexer_ed_code[i - 2])
+				else if ("/" == operation)
 				{
 					complete_assemblyL3.push_back({ "div", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("%" == lexer_ed_code[i - 2])
+				else if ("%" == operation)
 				{
 					complete_assemblyL3.push_back({ "mod", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("or" == lexer_ed_code[i - 2])
+				else if ("or" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[1] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[2], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3"});
 				}
-				else if ("nor" == lexer_ed_code[i - 2])
+				else if ("nor" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[1] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[2], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3" });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[0], one_assemblyL3[0] });
 				}
-				else if ("xor" == lexer_ed_code[i - 2])
+				else if ("xor" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[1], "2"});
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[2], "2"});
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3" });
 				}
-				else if ("xnor" == lexer_ed_code[i - 2])
+				else if ("xnor" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[1], "2" });
@@ -453,12 +454,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3" });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[0], one_assemblyL3[0] });
 				}
-				else if ("and" == lexer_ed_code[i - 2])
+				else if ("and" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[0], one_assemblyL3[0] });
 				}
-				else if ("nand" == lexer_ed_code[i - 2])
+				else if ("nand" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
