@@ -9,13 +9,17 @@
 // string‚ªint‚É•ÏŠ·‰Â”\‚È‚çtrue‚ð•Ô‚·
 bool string_to_int_check(std::string str)
 {
-	try {
-		int num = std::stoi(str);
-		return true;
-	}
-	catch (const std::invalid_argument& e) {
-		return false;
-	}
+    try {
+        std::size_t pos = 0;
+        std::stoi(str, &pos);
+        return pos == str.size();
+    }
+    catch (const std::invalid_argument& e) {
+        return false;
+    }
+    catch (const std::out_of_range& e) {
+        return false;
+    }
 }
 
 // 0~15‚ð0~F‚É•ÏŠ·‚·‚é
