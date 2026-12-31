@@ -8,10 +8,21 @@
 #include <array>
 #include <algorithm>
 #include <iterator>
+#include <stdexcept>
 
 #include "Header.h"
 
 #include <iostream>
+
+static std::string register_number(const std::vector<std::string>& registers, const std::string& variable)
+{
+	auto reg = std::find(registers.begin(), registers.end(), variable);
+	if (reg == registers.end())
+	{
+		throw std::runtime_error("Unallocated variable: " + variable);
+	}
+	return std::to_string(std::distance(registers.begin(), reg));
+}
 
 std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::vector<std::string>>> assemblyL2)
 {
@@ -59,157 +70,157 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 
 		if ("add" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"add",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("sub" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"sub",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("mul" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"mul",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("div" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"div",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("mod" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"mod",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("nand" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"nand",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 				});
 		}
 		else if ("inc" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"inc",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
+				ope0,
+				ope1,
 			});
 		}
 		else if ("dec" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"dec",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
+				ope0,
+				ope1,
 			});
 		}
 		else if ("imm" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"imm",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("mem_load" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"mem_load",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("mem_store" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"mem_store",
 				assemblyL2[i][0][1],
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 			});
 		}
 		else if ("sto_load" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"sto_load",
 				assemblyL2[i][0][1],
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 			});
 		}
 		else if ("sto_store" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"sto_store",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("input" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"input",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("output" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"output",
 				assemblyL2[i][0][1],
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 			});
 		}
 		else if ("dummy" == assemblyL2[i][0][0])
