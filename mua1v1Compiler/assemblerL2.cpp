@@ -58,6 +58,13 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 					complete_assemblyL1.push_back({ "imm", "15", assemblyL2[i][1][j] });
 					complete_assemblyL1.push_back({ "mem_store", "15", std::to_string(j) });
 				}
+			}
+		}
+		// Save every displaced value before reloading it into another register.
+		for (std::size_t j = 0; j < assemblyL2[i][2].size(); j++)
+		{
+			if (assemblyL2[i][1][j] != assemblyL2[i][2][j])
+			{
 				if ("" != assemblyL2[i][2][j])
 				{
 					complete_assemblyL1.push_back({ "imm", "15", assemblyL2[i][2][j] });
