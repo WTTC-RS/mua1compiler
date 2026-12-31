@@ -9,6 +9,7 @@
 #include <array>
 #include <algorithm>
 #include <iterator>
+#include <stdexcept>
 
 #include "Header.h"
 
@@ -233,45 +234,32 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 		}
 
-		for (int j = 0; j < before_required_variable.size(); j++)
+		auto& registers = asmL2_block.instruction[i].after_exe_reg;
+		before_required_variable.insert(before_required_variable.end(), after_required_variable.begin(), after_required_variable.end());
+		for (const auto& variable : before_required_variable)
 		{
-			// 必要な変数がレジスタ内になかった
-			bool not_existence = true;
-			for (int k = 0; k < asmL2_block.instruction[i].after_exe_reg.size(); k++)
+			if (std::find(registers.begin(), registers.end(), variable) != registers.end())
 			{
-				if (asmL2_block.instruction[i].after_exe_reg[k] == before_required_variable[j])
+				continue;
+			}
+			// Keep all operands of this instruction, even when retention makes other scores negative.
+			std::size_t index = registers.size();
+			for (std::size_t j = 0; j < registers.size(); j++)
+			{
+				if (std::find(before_required_variable.begin(), before_required_variable.end(), registers[j]) != before_required_variable.end())
 				{
-					not_existence = false;
-					break;
+					continue;
+				}
+				if (index == registers.size() || register_priority[j] > register_priority[index])
+				{
+					index = j;
 				}
 			}
-			if (not_existence)
+			if (index == registers.size())
 			{
-				auto max_register_priority = std::max_element(register_priority.begin(), register_priority.end());
-				int index = std::distance(register_priority.begin(), max_register_priority);
-				asmL2_block.instruction[i].after_exe_reg[index] = before_required_variable[j];
-				register_priority[index] = -1.0;
+				throw std::runtime_error("Register allocation failed");
 			}
-		}
-		for (int j = 0; j < after_required_variable.size(); j++)
-		{
-			// 必要な変数がレジスタ内になかった
-			bool not_existence = true;
-			for (int k = 0; k < asmL2_block.instruction[i].after_exe_reg.size(); k++)
-			{
-				if (asmL2_block.instruction[i].after_exe_reg[k] == after_required_variable[j])
-				{
-					not_existence = false;
-					break;
-				}
-			}
-			if (not_existence)
-			{
-				auto max_register_priority = std::max_element(register_priority.begin(), register_priority.end());
-				int index = std::distance(register_priority.begin(), max_register_priority);
-				asmL2_block.instruction[i].after_exe_reg[index] = after_required_variable[j];
-				register_priority[index] = -1.0;
-			}
+			registers[index] = variable;
 		}
 
 		if (i < asmL2_block.instruction.size() - 1)
