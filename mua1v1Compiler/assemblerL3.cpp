@@ -242,7 +242,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			{
 				continue;
 			}
-			// Keep all operands of this instruction, even when retention makes other scores negative.
+			// 保持によって他のスコアが負になる場合でも、この命令のオペランドはすべて残す
 			std::size_t index = registers.size();
 			for (std::size_t j = 0; j < registers.size(); j++)
 			{

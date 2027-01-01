@@ -65,7 +65,7 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 				}
 			}
 		}
-		// Save every displaced value before reloading it into another register.
+		// 別のレジスタに値を再読み込みする前に、退避する値をすべて保存する
 		for (std::size_t j = 0; j < assemblyL2[i][2].size(); j++)
 		{
 			if (assemblyL2[i][1][j] != assemblyL2[i][2][j])
