@@ -33,7 +33,7 @@ bool readCode(std::vector<std::string>& data)
     {
         if (CommDlgExtendedError() != 0)
         {
-            throw std::runtime_error("File selection failed");
+            throw std::runtime_error("ファイルの選択に失敗しました。");
         }
         return false;
     }
@@ -44,7 +44,7 @@ bool readCode(std::vector<std::string>& data)
 
     if (!file.is_open())
     {
-        throw std::runtime_error("Cannot open input file");
+        throw std::runtime_error("入力ファイルを開けませんでした。");
     }
 
     std::string line;
@@ -56,7 +56,7 @@ bool readCode(std::vector<std::string>& data)
 
     if (file.bad() || !file.eof())
     {
-        throw std::runtime_error("Cannot read input file");
+        throw std::runtime_error("入力ファイルの読み込みに失敗しました。");
     }
     return true;
 }

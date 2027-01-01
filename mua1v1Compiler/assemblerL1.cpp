@@ -118,7 +118,7 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 			}
 			else
 			{
-				throw std::invalid_argument("Invalid branch condition");
+				throw std::invalid_argument("分岐条件が無効です。");
 			}
 		}
 		else if ("jump" == assemblyL1[i][0])	// jump ジャンプするラベル
@@ -131,11 +131,11 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 		}
 		else
 		{
-			throw std::invalid_argument("Unknown instruction: " + assemblyL1[i][0]);
+			throw std::invalid_argument("無効な命令です。対象の命令は " + assemblyL1[i][0] + " です。");
 		}
 		if (before_msa3.size() > 4096)
 		{
-			throw std::out_of_range("Program exceeds 12-bit ROM address space");
+			throw std::out_of_range("プログラムのサイズがROMのアドレス空間（4096命令）を超えています。");
 		}
 	}
 
@@ -153,7 +153,7 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 					if (imm < 0 || "8" != before_msa3[imm][0] || "15" != before_msa3[imm][1] ||
 						address >= static_cast<int>(before_msa3.size()))
 					{
-						throw std::invalid_argument("Invalid jump address or address load");
+						throw std::invalid_argument("ジャンプ先のアドレスまたはアドレスの読み込み命令が無効です。");
 					}
 					before_msa3[i][2] = std::to_string(address / 256);
 					before_msa3[i][3] = "15";
@@ -164,7 +164,7 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 			}
 			if (before_msa3[i][3].empty())
 			{
-				throw std::invalid_argument("Unknown jump label");
+				throw std::invalid_argument("ジャンプ先のラベルが見つかりませんでした。");
 			}
 		}
 	}

@@ -89,5 +89,5 @@ std::string four_bit_DEC_to_HEX(std::string dec)
     {
         return "F";
     }
-    throw std::invalid_argument("Invalid 4-bit decimal value: " + dec);
+    throw std::invalid_argument("4ビットの10進数として無効な値です。対象の値は " + dec + " です。");
 }

@@ -81,7 +81,7 @@ std::array<int, 4> four_bit_HEX_to_BIN(std::string hex)
     {
         return std::array<int, 4> { 1, 1, 1, 1 };
     }
-    throw std::invalid_argument("Invalid 4-bit hexadecimal value: " + hex);
+    throw std::invalid_argument("4ビットの16進数として無効な値です。対象の値は " + hex + " です。");
 }
 
 // 0~Fの16進数2桁から2進数8桁に変換する
@@ -134,7 +134,7 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
         }
         if (inst_vector.size() != 4 || instruction.back() == ',')
         {
-            throw std::invalid_argument("Invalid machine instruction");
+            throw std::invalid_argument("機械語命令が無効です。");
         }
 
         // 0始まりで偶数番目のmsa3命令の上位8bitを barrel に書き込む
@@ -165,7 +165,7 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
             }
             if (inst_vector.size() != 4 || instruction.back() == ',')
             {
-                throw std::invalid_argument("Invalid machine instruction");
+                throw std::invalid_argument("機械語命令が無効です。");
             }
 
             // 0始まりで奇数番目のmsa3命令の上位8bitを barrel に書き込む

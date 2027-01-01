@@ -34,7 +34,7 @@ bool readCSV(std::vector<std::string>& data)
     {
         if (CommDlgExtendedError() != 0)
         {
-            throw std::runtime_error("File selection failed");
+            throw std::runtime_error("ファイルの選択に失敗しました。");
         }
         return false;
     }
@@ -45,7 +45,7 @@ bool readCSV(std::vector<std::string>& data)
 
     if (!file.is_open())
     {
-        throw std::runtime_error("Cannot open input file");
+        throw std::runtime_error("入力ファイルを開けませんでした。");
     }
 
     std::string line;
@@ -57,7 +57,7 @@ bool readCSV(std::vector<std::string>& data)
 
     if (file.bad() || !file.eof())
     {
-        throw std::runtime_error("Cannot read input file");
+        throw std::runtime_error("入力ファイルの読み込みに失敗しました。");
     }
     return true;
 }
@@ -171,7 +171,7 @@ std::array<int, 2> pos_calculation(int line_number, std::string first_direction,
     }
     if (x_pos < INT_MIN || x_pos > INT_MAX || z_pos < INT_MIN || z_pos > INT_MAX)
     {
-        throw std::out_of_range("ROM coordinate out of range");
+        throw std::out_of_range("ROMの配置座標が範囲外です。");
     }
     return std::array<int, 2> {static_cast<int>(x_pos), static_cast<int>(z_pos)};
 }
@@ -260,7 +260,7 @@ std::string item_in_barrel(std::string signal_power)
     {
         return "64";
     }
-    throw std::invalid_argument("Invalid signal power: " + signal_power);
+    throw std::invalid_argument("信号強度が無効です。対象の値は " + signal_power + " です。");
 }
 
 
@@ -275,11 +275,11 @@ int main() try
     }
     if (input_data.empty())
     {
-        throw std::invalid_argument("Empty CSV file");
+        throw std::invalid_argument("CSVファイルが空です。");
     }
     if (4 > input_data.size())
     {
-        throw std::invalid_argument("Missing CSV header or ROM data");
+        throw std::invalid_argument("CSVファイルにヘッダーまたはROMデータがありません。");
     }
 
     // mcfunctionに書き込む内容
@@ -291,7 +291,7 @@ int main() try
     std::vector<std::string> HEADER2 = comma_separate(input_data[2]);
     if (3 != HEADER0.size() || 2 != HEADER1.size() || 3 != HEADER2.size())
     {
-        throw std::invalid_argument("Invalid CSV header field count");
+        throw std::invalid_argument("CSVヘッダーの項目数が正しくありません。");
     }
 
     // 読んだ内容がおかしければ終了
@@ -303,7 +303,7 @@ int main() try
         }
         else
         {
-            throw std::invalid_argument("Invalid starting coordinate");
+            throw std::invalid_argument("開始座標が無効です。");
         }
     }
     for (int i = 0; i < 2; i++)
@@ -314,7 +314,7 @@ int main() try
         }
         else
         {
-            throw std::invalid_argument("Invalid direction");
+            throw std::invalid_argument("方向の指定が無効です。");
         }
     }
     for (int i = 0; i < 3; i++)
@@ -325,7 +325,7 @@ int main() try
         }
         else
         {
-            throw std::invalid_argument("Invalid step or wrap count");
+            throw std::invalid_argument("移動間隔または折り返し回数が無効です。");
         }
     }
 
@@ -345,7 +345,7 @@ int main() try
     std::string second_direction = HEADER1[1];
     if (first_direction[1] == second_direction[1])
     {
-        throw std::invalid_argument("ROM directions must use different axes");
+        throw std::invalid_argument("ROMの配置方向には異なる軸を指定してください。");
     }
 
     // xの樽の移動距離
@@ -358,7 +358,7 @@ int main() try
     int limit_step = std::stoi(HEADER2[2]);
     if (limit_step <= 0)
     {
-        throw std::invalid_argument("Wrap count must be positive");
+        throw std::invalid_argument("折り返し回数は1以上にしてください。");
     }
 
     // 今から変換する行の内容
@@ -385,7 +385,7 @@ int main() try
     // mcfunctionに変換
     if (y_start_pos < INT_MIN + 14 || input_data.size() - 4 > INT_MAX)
     {
-        throw std::out_of_range("ROM coordinate or row index out of range");
+        throw std::out_of_range("ROMの配置座標または行番号が範囲外です。");
     }
     for (std::size_t i = 3; i < input_data.size(); i++)
     {
@@ -393,7 +393,7 @@ int main() try
         rom_line = comma_separate(input_data[i]);
         if (8 != rom_line.size())
         {
-            throw std::invalid_argument("Expected eight hexadecimal digits in ROM row");
+            throw std::invalid_argument("ROMデータの各行は8桁の16進数で記述してください。");
         }
         for (int j = 0; j < 8; j++)
         {

@@ -19,7 +19,7 @@ static std::string register_number(const std::vector<std::string>& registers, co
 	auto reg = std::find(registers.begin(), registers.end(), variable);
 	if (reg == registers.end())
 	{
-		throw std::runtime_error("Unallocated variable: " + variable);
+		throw std::runtime_error("レジスタが割り当てられていない変数があります。対象の変数は " + variable + " です。");
 	}
 	return std::to_string(std::distance(registers.begin(), reg));
 }
@@ -37,7 +37,7 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 	{
 		if (assemblyL2[i].size() < 3 || assemblyL2[i][1].size() != 14 || assemblyL2[i][2].size() != 14)
 		{
-			throw std::invalid_argument("Invalid register layout");
+			throw std::invalid_argument("レジスタの割り当て情報が無効です。");
 		}
 		check_instruction_size(assemblyL2[i][0]);
 		assemblyL2[i][1].insert(assemblyL2[i][1].begin(), "-1");
@@ -273,7 +273,7 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 			}
 			if (calculation_inst.empty() || "sub" != calculation_inst[0])
 			{
-				throw std::runtime_error("Missing comparison before branch");
+				throw std::runtime_error("分岐命令の前に比較命令がありません。");
 			}
 			// 条件用演算命令をジャンプ命令の1つ前に配置しなおす
 			complete_assemblyL1.insert(complete_assemblyL1.begin() + i - 1, calculation_inst);

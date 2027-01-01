@@ -257,7 +257,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 			if (index == registers.size())
 			{
-				throw std::runtime_error("Register allocation failed");
+				throw std::runtime_error("レジスタの割り当てに失敗しました。");
 			}
 			registers[index] = variable;
 		}
