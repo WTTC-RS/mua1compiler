@@ -1,8 +1,8 @@
-// ƒAƒZƒ“ƒuƒŠL3‚ğƒAƒZƒ“ƒuƒŠL2‚É•ÏŠ·‚·‚écppƒtƒ@ƒCƒ‹‚Å‚·
-// •Ï”‚ğ‚Ç‚ÌƒŒƒWƒXƒ^‚ÉŠ„‚è“–‚Ä‚é‚©Œˆ’è‚µ‚Ü‚·
-// o—Í‚Í‚»‚Ì‚Ü‚ÜassemblerL2.cpp‚É‘—‚ê‚é‚æ‚¤‚ÈŒ`‚É‚È‚Á‚Ä‚¢‚Ü‚·
-// Œ³XassemblerL2‚¾‚Á‚½‚Ì‚ğL3‚É‚µ‚½‚½‚ß‚»‚Ì–¼c‚ªc‚Á‚Ä‚¢‚Ü‚·(ƒŒƒWƒXƒ^Š„‚è“–‚ÄŒˆ’è‚Æƒƒ‚ƒŠƒAƒNƒZƒX‚ğ•ª—£‚·‚é‚½‚ß)
-// CPU‚ÌƒŒƒWƒXƒ^‚Í15ŒÂ‚Å‚·‚ªA15ŒÂ–Ú‚ÍƒŒƒWƒXƒ^ŠÇ—‚Ìƒƒ‚ƒŠƒAƒNƒZƒX‚Ég—p‚³‚ê‚é‚½‚ßA‚±‚ÌƒAƒZƒ“ƒuƒ‰L3‚Å‚Í14ŒÂ‚ÌƒŒƒWƒXƒ^‚ğŠÇ—‚µ‚Ü‚·
+// ã‚¢ã‚»ãƒ³ãƒ–ãƒªL3ã‚’ã‚¢ã‚»ãƒ³ãƒ–ãƒªL2ã«å¤‰æ›ã™ã‚‹cppãƒ•ã‚¡ã‚¤ãƒ«ã§ã™
+// å¤‰æ•°ã‚’ã©ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã«å‰²ã‚Šå½“ã¦ã‚‹ã‹æ±ºå®šã—ã¾ã™
+// å‡ºåŠ›ã¯ãã®ã¾ã¾assemblerL2.cppã«é€ã‚Œã‚‹ã‚ˆã†ãªå½¢ã«ãªã£ã¦ã„ã¾ã™
+// å…ƒã€…assemblerL2ã ã£ãŸã®ã‚’L3ã«ã—ãŸãŸã‚ãã®åæ®‹ãŒæ®‹ã£ã¦ã„ã¾ã™(ãƒ¬ã‚¸ã‚¹ã‚¿å‰²ã‚Šå½“ã¦æ±ºå®šã¨ãƒ¡ãƒ¢ãƒªã‚¢ã‚¯ã‚»ã‚¹ã‚’åˆ†é›¢ã™ã‚‹ãŸã‚)
+// CPUã®ãƒ¬ã‚¸ã‚¹ã‚¿ã¯15å€‹ã§ã™ãŒã€15å€‹ç›®ã¯ãƒ¬ã‚¸ã‚¹ã‚¿ç®¡ç†ã®ãƒ¡ãƒ¢ãƒªã‚¢ã‚¯ã‚»ã‚¹ã«ä½¿ç”¨ã•ã‚Œã‚‹ãŸã‚ã€ã“ã®ã‚¢ã‚»ãƒ³ãƒ–ãƒ©L3ã§ã¯14å€‹ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã‚’ç®¡ç†ã—ã¾ã™
 
 #include <string>
 #include <vector>
@@ -17,55 +17,55 @@
 
 struct inst_info
 {
-	// –½—ß–{‘Ì
+	// å‘½ä»¤æœ¬ä½“
 	std::vector<std::string> instruction = {};
-	// ‚±‚Ì–½—ß‚ÌÀs‘O‚Ì“_‚ÌƒŒƒWƒXƒ^‚Ì’†
+	// ã“ã®å‘½ä»¤ã®å®Ÿè¡Œå‰ã®æ™‚ç‚¹ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­
 	std::array<std::string, 14> before_exe_reg = { "", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" };
-	// ‚±‚Ì–½—ß‚ÌÀsŒã‚Ì“_‚ÌƒŒƒWƒXƒ^‚Ì’†
+	// ã“ã®å‘½ä»¤ã®å®Ÿè¡Œå¾Œã®æ™‚ç‚¹ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­
 	std::array<std::string, 14> after_exe_reg = { "", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" };
 };
 
 struct assemblyL2_block
 {
-	// ƒuƒƒbƒN‚ª‘Î‰‚·‚éƒ‰ƒxƒ‹(–³‚¯‚ê‚Î-1)
+	// ãƒ–ãƒ­ãƒƒã‚¯ãŒå¯¾å¿œã™ã‚‹ãƒ©ãƒ™ãƒ«(ç„¡ã‘ã‚Œã°-1)
 	int label = -1;
-	// ƒuƒƒbƒN‚É•ªŠ„‚³‚ê‚½ƒR[ƒh–{‘Ì
+	// ãƒ–ãƒ­ãƒƒã‚¯ã«åˆ†å‰²ã•ã‚ŒãŸã‚³ãƒ¼ãƒ‰æœ¬ä½“
 	std::vector<inst_info> instruction = {};
-	// ‚±‚ÌƒuƒƒbƒN‚É“ü‚é‰Â”\«‚ª‚ ‚éƒuƒƒbƒN
+	// ã“ã®ãƒ–ãƒ­ãƒƒã‚¯ã«å…¥ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ãƒ–ãƒ­ãƒƒã‚¯
 	std::vector<int> in_block_num = {};
-	// ‚±‚ÌƒuƒƒbƒN‚©‚çs‚­‰Â”\«‚ª‚ ‚éƒuƒƒbƒN
+	// ã“ã®ãƒ–ãƒ­ãƒƒã‚¯ã‹ã‚‰è¡Œãå¯èƒ½æ€§ãŒã‚ã‚‹ãƒ–ãƒ­ãƒƒã‚¯
 	std::vector<int> out_block_num = {};
 };
 
 struct frequently_used_registers
 {
-	// •Ï””Ô†
+	// å¤‰æ•°ç•ªå·
 	std::vector<std::string> variable_number = {};
-	// •Ï”‚Ìˆê’v‰ñ”
+	// å¤‰æ•°ã®ä¸€è‡´å›æ•°
 	std::vector<int> register_match_count = {};
 };
 
-// ƒuƒƒbƒN“à‚ÌƒŒƒWƒXƒ^Š„‚è“–‚Ä‚ğŒˆ’è‚·‚é
+// ãƒ–ãƒ­ãƒƒã‚¯å†…ã®ãƒ¬ã‚¸ã‚¹ã‚¿å‰²ã‚Šå½“ã¦ã‚’æ±ºå®šã™ã‚‹
 void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double last_variable_maintain)
 {
-	// ƒIƒyƒ‰ƒ“ƒh‚Ì1”Ô–Ú‚ª“Ç‚İo‚µƒŒƒWƒXƒ^‚Ìƒj[ƒ‚ƒjƒbƒN
+	// ã‚ªãƒšãƒ©ãƒ³ãƒ‰ã®1ç•ªç›®ãŒèª­ã¿å‡ºã—ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‹ãƒ¼ãƒ¢ãƒ‹ãƒƒã‚¯
 	const std::vector<std::string> first_read_operand_mnemonic = { "mem_store", "sto_store" };
-	// ƒIƒyƒ‰ƒ“ƒh‚Ì1”Ô–Ú‚ª‘‚«‚İƒŒƒWƒXƒ^‚Ìƒj[ƒ‚ƒjƒbƒN
+	// ã‚ªãƒšãƒ©ãƒ³ãƒ‰ã®1ç•ªç›®ãŒæ›¸ãè¾¼ã¿ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‹ãƒ¼ãƒ¢ãƒ‹ãƒƒã‚¯
 	const std::vector<std::string> first_write_operand_mnemonic = { "add", "nand", "sub", "mul", "div", "mod", "inc", "dec", "imm", "mem_load", "input" };
-	// ƒIƒyƒ‰ƒ“ƒh‚Ì2”Ô–Ú‚ª“Ç‚İo‚µƒŒƒWƒXƒ^‚Ìƒj[ƒ‚ƒjƒbƒN
+	// ã‚ªãƒšãƒ©ãƒ³ãƒ‰ã®2ç•ªç›®ãŒèª­ã¿å‡ºã—ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‹ãƒ¼ãƒ¢ãƒ‹ãƒƒã‚¯
 	const std::vector<std::string> second_read_operand_mnemonic = { "add", "nand", "sub", "mul", "div", "mod", "inc", "dec", "mem_load", "mem_store", "sto_load", "output" };
-	// ƒIƒyƒ‰ƒ“ƒh‚Ì3”Ô–Ú‚ª“Ç‚İo‚µƒŒƒWƒXƒ^‚Ìƒj[ƒ‚ƒjƒbƒN
+	// ã‚ªãƒšãƒ©ãƒ³ãƒ‰ã®3ç•ªç›®ãŒèª­ã¿å‡ºã—ãƒ¬ã‚¸ã‚¹ã‚¿ã®ãƒ‹ãƒ¼ãƒ¢ãƒ‹ãƒƒã‚¯
 	const std::vector<std::string> third_write_operand_mnemonic = { "add", "nand", "sub", "mul", "div", "mod" };
 
-	// 1–½—ß‚¸‚Â‡”Ô‚É–½—ß‚ÆƒŒƒWƒXƒ^‚ğŒ©‚Ä‚¢‚­
+	// 1å‘½ä»¤ãšã¤é †ç•ªã«å‘½ä»¤ã¨ãƒ¬ã‚¸ã‚¹ã‚¿ã‚’è¦‹ã¦ã„ã
 
 	for (int i = 0; i < asmL2_block.instruction.size(); i++)
 	{
-		// –½—ß‚ÌÀs‚É•K—v‚È•Ï”‚ğ’²‚×‚é
+		// å‘½ä»¤ã®å®Ÿè¡Œã«å¿…è¦ãªå¤‰æ•°ã‚’èª¿ã¹ã‚‹
 
-		// –½—ßÀs‘O‚ÌƒŒƒWƒXƒ^‚É•K—v‚È•Ï”
+		// å‘½ä»¤å®Ÿè¡Œå‰ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã«å¿…è¦ãªå¤‰æ•°
 		std::vector<std::string> before_required_variable = {};
-		// –½—ßÀsŒã‚ÌƒŒƒWƒXƒ^‚É•K—v‚È•Ï”
+		// å‘½ä»¤å®Ÿè¡Œå¾Œã®ãƒ¬ã‚¸ã‚¹ã‚¿ã«å¿…è¦ãªå¤‰æ•°
 		std::vector<std::string> after_required_variable = {};
 
 		for (int j = 0; j < first_write_operand_mnemonic.size(); j++)
@@ -113,31 +113,31 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 		}
 
-		/*	ŠeƒŒƒWƒXƒ^‚Ì—Dæ“x‚ğŒvZ‚·‚é
-			ŠeƒŒƒWƒXƒ^‚ÍŸg—p‚³‚ê‚é‚Ü‚Å‚ÌŠúŠÔ‚ª’·‚¢‚Ù‚Ç—Dæ”’l‚ª‘å‚«‚­‚È‚é
+		/*	å„ãƒ¬ã‚¸ã‚¹ã‚¿ã®å„ªå…ˆåº¦ã‚’è¨ˆç®—ã™ã‚‹
+			å„ãƒ¬ã‚¸ã‚¹ã‚¿ã¯æ¬¡ä½¿ç”¨ã•ã‚Œã‚‹ã¾ã§ã®æœŸé–“ãŒé•·ã„ã»ã©å„ªå…ˆæ•°å€¤ãŒå¤§ãããªã‚‹
 
-			ÅŒã‚Éc‚Á‚Ä‚¢‚Ä‚Ù‚µ‚¢•Ï”‚¾‚Á‚½ê‡‚Íˆ—‚ª—Dæ”’l‚ğ‰º‚°‚éˆ—‚ª‰Á‚¦‚ç‚ê‚é
-			—Dæ”’l‚©‚çˆø‚­’l = ( Œ»İ‚ÌƒuƒƒbƒN“à–½—ßs–Ú * 2 - ƒuƒƒbƒN‘S‘Ì‚Ì–½—ßs” ) * “K—p‹ï‡
-			—Dæ”’l‚©‚çˆø‚­’l‚ª³‚Ì”‚É‚È‚Á‚½ê‡‚Ì‚İˆø‚­
-			“K—p‹ï‡‚ª1‚Ìê‡AƒuƒƒbƒN“à‚ÌƒR[ƒh‚ÌŒã”¼‚©‚ç“®ì‚µn‚ßAÅŒã‚Ì–½—ß‚Å‚Í—Dæ”’l‚ª0‚É‚È‚é
-			“K—p‹ï‡‚ª1‚Ìê‡‚ÍÅŒã‚Éc‚é•Ï”‚ğ•K‚¸ç‚é‚½‚ßA
-			­‚µ‚¸‚Â“K—p‚µ‚ÄÅ‰‚ÍÅŒã‚Ì•Ï”‚ª•Ï‰»‚·‚é‚æ‚¤‚É‚·‚é‚±‚Æ‚ÅA
-			ÅŒã‚Ì•Ï”‚ÆÅ‰‚Ì•Ï”‚Ì‘g‚İ‡‚í‚¹‚ªÅ“K‰»‚³‚ê‚é‚±‚Æ‚ğ‹F‚Á‚Ä‚¢‚é*/ 
+			æœ€å¾Œã«æ®‹ã£ã¦ã„ã¦ã»ã—ã„å¤‰æ•°ã ã£ãŸå ´åˆã¯å‡¦ç†ãŒå„ªå…ˆæ•°å€¤ã‚’ä¸‹ã’ã‚‹å‡¦ç†ãŒåŠ ãˆã‚‰ã‚Œã‚‹
+			å„ªå…ˆæ•°å€¤ã‹ã‚‰å¼•ãå€¤ = ( ç¾åœ¨ã®ãƒ–ãƒ­ãƒƒã‚¯å†…å‘½ä»¤è¡Œç›® * 2 - ãƒ–ãƒ­ãƒƒã‚¯å…¨ä½“ã®å‘½ä»¤è¡Œæ•° ) * é©ç”¨å…·åˆ
+			å„ªå…ˆæ•°å€¤ã‹ã‚‰å¼•ãå€¤ãŒæ­£ã®æ•°ã«ãªã£ãŸå ´åˆã®ã¿å¼•ã
+			é©ç”¨å…·åˆãŒ1ã®å ´åˆã€ãƒ–ãƒ­ãƒƒã‚¯å†…ã®ã‚³ãƒ¼ãƒ‰ã®å¾ŒåŠã‹ã‚‰å‹•ä½œã—å§‹ã‚ã€æœ€å¾Œã®å‘½ä»¤ã§ã¯å„ªå…ˆæ•°å€¤ãŒ0ã«ãªã‚‹
+			é©ç”¨å…·åˆãŒ1ã®å ´åˆã¯æœ€å¾Œã«æ®‹ã‚‹å¤‰æ•°ã‚’å¿…ãšå®ˆã‚‹ãŸã‚ã€
+			å°‘ã—ãšã¤é©ç”¨ã—ã¦æœ€åˆã¯æœ€å¾Œã®å¤‰æ•°ãŒå¤‰åŒ–ã™ã‚‹ã‚ˆã†ã«ã™ã‚‹ã“ã¨ã§ã€
+			æœ€å¾Œã®å¤‰æ•°ã¨æœ€åˆã®å¤‰æ•°ã®çµ„ã¿åˆã‚ã›ãŒæœ€é©åŒ–ã•ã‚Œã‚‹ã“ã¨ã‚’ç¥ˆã£ã¦ã„ã‚‹*/ 
 
-		// ŠeƒŒƒWƒXƒ^‚Ì—Dæ”’l‚ğ“ü‚ê‚é
+		// å„ãƒ¬ã‚¸ã‚¹ã‚¿ã®å„ªå…ˆæ•°å€¤ã‚’å…¥ã‚Œã‚‹
 		std::array<double, 14> register_priority = {};
 		for (int j = 0; j < 14; j++)
 		{
 			register_priority[j] = asmL2_block.instruction.size();
 		}
 
-		// ‚±‚ÌŒã‚Ì–½—ß‚ğŒ©‚Ä—Dæ“x‚ğ’²‚×‚é
+		// ã“ã®å¾Œã®å‘½ä»¤ã‚’è¦‹ã¦å„ªå…ˆåº¦ã‚’èª¿ã¹ã‚‹
 
 		for (int j = asmL2_block.instruction.size() - 1; j >= i; j--)
 		{
-			// –½—ß‚Åg—p‚·‚é•Ï”‚ğ’²‚×‚é
+			// å‘½ä»¤ã§ä½¿ç”¨ã™ã‚‹å¤‰æ•°ã‚’èª¿ã¹ã‚‹
 			
-			// –½—ß‚Åg—p‚·‚é•Ï”
+			// å‘½ä»¤ã§ä½¿ç”¨ã™ã‚‹å¤‰æ•°
 			std::vector<std::string> use_variable = {};
 
 			for (int k = 0; k < first_write_operand_mnemonic.size(); k++)
@@ -173,7 +173,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 				}
 			}
 
-			// ¡‚ÌƒŒƒWƒXƒ^‚Æˆê’v‚µ‚Ä‚¢‚éêŠ‚ª‚ ‚ê‚Î—Dæ”’l‚ğXV‚·‚é
+			// ä»Šã®ãƒ¬ã‚¸ã‚¹ã‚¿ã¨ä¸€è‡´ã—ã¦ã„ã‚‹å ´æ‰€ãŒã‚ã‚Œã°å„ªå…ˆæ•°å€¤ã‚’æ›´æ–°ã™ã‚‹
 
 			for (int k = 0; k < use_variable.size(); k++)
 			{
@@ -187,7 +187,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 		}
 
-		// ÅŒã‚Ì•Ï”‚Ì”z’u‚ğˆÛ‚µ‚â‚·‚­‚·‚é—Dæ”’l’²®
+		// æœ€å¾Œã®å¤‰æ•°ã®é…ç½®ã‚’ç¶­æŒã—ã‚„ã™ãã™ã‚‹å„ªå…ˆæ•°å€¤èª¿æ•´
 
 		const double retention = (2.0 * i - asmL2_block.instruction.size() + 1) * last_variable_maintain;
 		for (int j = 0; j < asmL2_block.instruction.back().before_exe_reg.size(); j++)
@@ -201,7 +201,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 		}
 
-		// ‹ó‚ÌƒŒƒWƒXƒ^‚ª‘I‚Î‚ê‚â‚·‚¢‚æ‚¤‚É‚·‚é
+		// ç©ºã®ãƒ¬ã‚¸ã‚¹ã‚¿ãŒé¸ã°ã‚Œã‚„ã™ã„ã‚ˆã†ã«ã™ã‚‹
 
 		for (int j = 0; j < asmL2_block.instruction[i].before_exe_reg.size(); j++)
 		{
@@ -211,9 +211,9 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 		}
 
-		// —Dæ”’l‚ğŒ©‚ÄƒŒƒWƒXƒ^‚É•K—v‚È•Ï”‚ğŠ„‚è“–‚Ä‚é
+		// å„ªå…ˆæ•°å€¤ã‚’è¦‹ã¦ãƒ¬ã‚¸ã‚¹ã‚¿ã«å¿…è¦ãªå¤‰æ•°ã‚’å‰²ã‚Šå½“ã¦ã‚‹
 
-		// ƒŒƒWƒXƒ^“à‚Ì•Ï”‚ª”í‚ç‚È‚¢‚æ‚¤‚É‚·‚é
+		// ãƒ¬ã‚¸ã‚¹ã‚¿å†…ã®å¤‰æ•°ãŒè¢«ã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹
 		for (int j = 0; j < asmL2_block.instruction[i].after_exe_reg.size(); j++)
 		{
 			asmL2_block.instruction[i].after_exe_reg[j] = "";
@@ -242,7 +242,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			{
 				continue;
 			}
-			// •Û‚É‚æ‚Á‚Ä‘¼‚ÌƒXƒRƒA‚ª•‰‚É‚È‚éê‡‚Å‚àA‚±‚Ì–½—ß‚ÌƒIƒyƒ‰ƒ“ƒh‚Í‚·‚×‚Äc‚·
+			// ä¿æŒã«ã‚ˆã£ã¦ä»–ã®ã‚¹ã‚³ã‚¢ãŒè² ã«ãªã‚‹å ´åˆã§ã‚‚ã€ã“ã®å‘½ä»¤ã®ã‚ªãƒšãƒ©ãƒ³ãƒ‰ã¯ã™ã¹ã¦æ®‹ã™
 			std::size_t index = registers.size();
 			for (std::size_t j = 0; j < registers.size(); j++)
 			{
@@ -257,7 +257,7 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 			}
 			if (index == registers.size())
 			{
-				throw std::runtime_error("ƒŒƒWƒXƒ^‚ÌŠ„‚è“–‚Ä‚É¸”s‚µ‚Ü‚µ‚½B");
+				throw std::runtime_error("ãƒ¬ã‚¸ã‚¹ã‚¿ã®å‰²ã‚Šå½“ã¦ã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
 			}
 			registers[index] = variable;
 		}
@@ -275,19 +275,19 @@ void block_register_allocation_assemblerL3(assemblyL2_block& asmL2_block, double
 
 std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::vector<std::string>> assemblyL2)
 {
-	// •ÏŠ·Œã‚ÌassemblyL2‚ğ“ü‚ê‚é
+	// å¤‰æ›å¾Œã®assemblyL2ã‚’å…¥ã‚Œã‚‹
 	std::vector<std::vector<std::vector<std::string>>> complete_assemblyL2 = {};
 
-	// ƒuƒƒbƒN‚É•ªŠ„‚µ‚½“à—e‚ğ“ü‚ê‚é
+	// ãƒ–ãƒ­ãƒƒã‚¯ã«åˆ†å‰²ã—ãŸå†…å®¹ã‚’å…¥ã‚Œã‚‹
 	std::vector<assemblyL2_block> asmL2_block_list = {};
 
-	// •ªŠ„’†‚ÌƒuƒƒbƒN
+	// åˆ†å‰²ä¸­ã®ãƒ–ãƒ­ãƒƒã‚¯
 	assemblyL2_block asmL2_block = {};
 
-	// ¡‚ÌƒuƒƒbƒN‚Ìƒ‰ƒxƒ‹
+	// ä»Šã®ãƒ–ãƒ­ãƒƒã‚¯ã®ãƒ©ãƒ™ãƒ«
 	int now_block_label = -1;
 
-	// ƒWƒƒƒ“ƒvŒn‚Ì–½—ß‚Ælabel‚Å•Ê‚ÌƒuƒƒbƒN‚É•ªŠ„‚·‚é
+	// ã‚¸ãƒ£ãƒ³ãƒ—ç³»ã®å‘½ä»¤ã¨labelã§åˆ¥ã®ãƒ–ãƒ­ãƒƒã‚¯ã«åˆ†å‰²ã™ã‚‹
 	for (int i = 0; i < assemblyL2.size(); i++)
 	{
 		check_instruction_size(assemblyL2[i]);
@@ -303,7 +303,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 		{
 			if (0 != asmL2_block.instruction.size())
 			{
-				// ƒuƒƒbƒN‚ÌÅŒã‚É‹ó”’‚Ì–½—ß‚ğ—pˆÓ‚µ‚ÄÅŒã‚Ì–½—ß‚Ìˆ—‚ªŠ®—¹‚µ‚½Œã‚ÉƒuƒƒbƒNˆÚ“®‚Ì‚½‚ß‚ÌƒŒƒWƒXƒ^ŠÇ—‚ªs‚í‚ê‚é‚æ‚¤‚É‚·‚é
+				// ãƒ–ãƒ­ãƒƒã‚¯ã®æœ€å¾Œã«ç©ºç™½ã®å‘½ä»¤ã‚’ç”¨æ„ã—ã¦æœ€å¾Œã®å‘½ä»¤ã®å‡¦ç†ãŒå®Œäº†ã—ãŸå¾Œã«ãƒ–ãƒ­ãƒƒã‚¯ç§»å‹•ã®ãŸã‚ã®ãƒ¬ã‚¸ã‚¹ã‚¿ç®¡ç†ãŒè¡Œã‚ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹
 				asmL2_block.instruction.push_back(inst_info{ {"dummy"}, {"", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , ""}, {"", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , ""} });
 				asmL2_block.label = now_block_label;
 				asmL2_block_list.push_back(asmL2_block);
@@ -324,10 +324,10 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 		asmL2_block = {};
 	}
 
-	// ©•ª‚ÌƒuƒƒbƒN‚©‚ç‚Ç‚ÌƒuƒƒbƒN‚ÉˆÚ“®‚·‚é‰Â”\«‚ª‚ ‚é‚©’²‚×‚é
+	// è‡ªåˆ†ã®ãƒ–ãƒ­ãƒƒã‚¯ã‹ã‚‰ã©ã®ãƒ–ãƒ­ãƒƒã‚¯ã«ç§»å‹•ã™ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹
 	for (int i = 0; i < asmL2_block_list.size(); i++)
 	{
-		// Å‰‚É“ü‚ê‚é©•ª‚ÌŸ‚ÌƒuƒƒbƒN”Ô†(Ÿ‚ÌƒuƒƒbƒN‚ª‘¶İ‚µ‚È‚¢ê‡‚Í-1)
+		// æœ€åˆã«å…¥ã‚Œã‚‹è‡ªåˆ†ã®æ¬¡ã®ãƒ–ãƒ­ãƒƒã‚¯ç•ªå·(æ¬¡ã®ãƒ–ãƒ­ãƒƒã‚¯ãŒå­˜åœ¨ã—ãªã„å ´åˆã¯-1)
 		int next_block_num = -1;
 		if (i < asmL2_block_list.size() - 1 && "jump" != asmL2_block_list[i].instruction.back().instruction[0])
 		{
@@ -360,7 +360,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 		}
 	}
 
-	// ‚Ç‚ÌƒuƒƒbƒN‚©‚ç©•ª‚ÌƒuƒƒbƒN‚ÉˆÚ“®‚·‚é‰Â”\«‚ª‚ ‚é‚©’²‚×‚é
+	// ã©ã®ãƒ–ãƒ­ãƒƒã‚¯ã‹ã‚‰è‡ªåˆ†ã®ãƒ–ãƒ­ãƒƒã‚¯ã«ç§»å‹•ã™ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹
 	for (int i = 0; i < asmL2_block_list.size(); i++)
 	{
 		for (int j = 0; j < asmL2_block_list.size(); j++)
@@ -375,18 +375,18 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 		}
 	}
 
-	// ‚±‚±‚©‚çƒŒƒWƒXƒ^Š„‚è“–‚Ä
+	// ã“ã“ã‹ã‚‰ãƒ¬ã‚¸ã‚¹ã‚¿å‰²ã‚Šå½“ã¦
 
-	// ƒŒƒWƒXƒ^Š„‚è“–‚Äs‰ñ”
+	// ãƒ¬ã‚¸ã‚¹ã‚¿å‰²ã‚Šå½“ã¦è©¦è¡Œå›æ•°
 	int number_of_register_allocations = 100;
 
 	for (int i = 0; i <= number_of_register_allocations; i++)
 	{
-		// ƒuƒƒbƒN‚ÌŒq‚ª‚è‚ğl—¶‚µ‚Ä‘½‚­‚ÌƒuƒƒbƒN‚©‚ç“¯‚¶ƒŒƒWƒXƒ^‚É“¯‚¶•Ï”‚ª“ü‚Á‚Ä‚¢‚éê‡‚É‚»‚ê‚ğ‰Šú’l‚Æ‚µ‚Äg‚¤
+		// ãƒ–ãƒ­ãƒƒã‚¯ã®ç¹‹ãŒã‚Šã‚’è€ƒæ…®ã—ã¦å¤šãã®ãƒ–ãƒ­ãƒƒã‚¯ã‹ã‚‰åŒã˜ãƒ¬ã‚¸ã‚¹ã‚¿ã«åŒã˜å¤‰æ•°ãŒå…¥ã£ã¦ã„ã‚‹å ´åˆã«ãã‚Œã‚’åˆæœŸå€¤ã¨ã—ã¦ä½¿ã†
 
 		for (int j = 0; j < asmL2_block_list.size(); j++)
 		{
-			// ŠeƒuƒƒbƒN‚©‚ç—ˆ‚é‚ÌƒŒƒWƒXƒ^‚Ì’†g
+			// å„ãƒ–ãƒ­ãƒƒã‚¯ã‹ã‚‰æ¥ã‚‹æ™‚ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­èº«
 			std::array<frequently_used_registers, 15> registers_content_list = {
 				{{{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}, {{}, {}}}
 			};
@@ -395,7 +395,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 			{
 				for (int l = 0; l < asmL2_block_list[j].instruction.back().after_exe_reg.size(); l++)
 				{
-					// registers_content_list‚É•Ï”‚ª“ü‚Á‚Ä‚¢‚È‚©‚Á‚½
+					// registers_content_listã«å¤‰æ•°ãŒå…¥ã£ã¦ã„ãªã‹ã£ãŸ
 					bool existence = true;
 					for (int m = 0; m < registers_content_list[l].variable_number.size(); m++)
 					{
@@ -418,9 +418,9 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 				}
 			}
 
-			// ƒuƒƒbƒN‚ÌŒq‚ª‚è‚ÆÅŒã‚ÌƒŒƒWƒXƒ^‚Ì’†g‚©‚ç©•ª‚ÌƒuƒƒbƒN‚Ì‰Šú’l‚ğŒˆ’è‚·‚é
+			// ãƒ–ãƒ­ãƒƒã‚¯ã®ç¹‹ãŒã‚Šã¨æœ€å¾Œã®ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­èº«ã‹ã‚‰è‡ªåˆ†ã®ãƒ–ãƒ­ãƒƒã‚¯ã®åˆæœŸå€¤ã‚’æ±ºå®šã™ã‚‹
 
-			// ƒuƒƒbƒN‚ÌƒŒƒWƒXƒ^‚Ì‰Šú’l‚ğƒŠƒZƒbƒg‚·‚é
+			// ãƒ–ãƒ­ãƒƒã‚¯ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã®åˆæœŸå€¤ã‚’ãƒªã‚»ãƒƒãƒˆã™ã‚‹
 			asmL2_block_list[j].instruction[0].before_exe_reg = { "", "", "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , "" , ""  };
 
 			for (int k = 0; k < asmL2_block_list[j].instruction[0].before_exe_reg.size(); k++)
@@ -435,7 +435,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 			}
 		}
 
-		// ƒuƒƒbƒN“à‚ÅƒŒƒWƒXƒ^‚ğŠ„‚è“–‚Ä‚é
+		// ãƒ–ãƒ­ãƒƒã‚¯å†…ã§ãƒ¬ã‚¸ã‚¹ã‚¿ã‚’å‰²ã‚Šå½“ã¦ã‚‹
 
 		for (int j = 0; j < asmL2_block_list.size(); j++)
 		{
@@ -443,10 +443,10 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 		}
 	}
 
-	// ƒuƒƒbƒNŠÔ‚ÅˆÚ“®‚·‚éAƒŒƒWƒXƒ^‚Ì’†g‚ªˆê’v‚·‚é•”•ª‚¾‚¯ƒŒƒWƒXƒ^Š„‚è“–‚Ä‚Ì’l‚ğc‚·
-	// ‚»‚êˆÈŠO‚ÍƒŒƒWƒXƒ^‚ğ‹ó‚Éİ’è‚µAƒuƒƒbƒNŠÔ‚ÅˆÚ“®‚·‚é‚ÉƒŒƒWƒXƒ^‚Ì®—‚ğs‚¦‚é‚æ‚¤‚É‚·‚é
+	// ãƒ–ãƒ­ãƒƒã‚¯é–“ã§ç§»å‹•ã™ã‚‹æ™‚ã€ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­èº«ãŒä¸€è‡´ã™ã‚‹éƒ¨åˆ†ã ã‘ãƒ¬ã‚¸ã‚¹ã‚¿å‰²ã‚Šå½“ã¦ã®å€¤ã‚’æ®‹ã™
+	// ãã‚Œä»¥å¤–ã¯ãƒ¬ã‚¸ã‚¹ã‚¿ã‚’ç©ºã«è¨­å®šã—ã€ãƒ–ãƒ­ãƒƒã‚¯é–“ã§ç§»å‹•ã™ã‚‹æ™‚ã«ãƒ¬ã‚¸ã‚¹ã‚¿ã®æ•´ç†ã‚’è¡Œãˆã‚‹ã‚ˆã†ã«ã™ã‚‹
 
-	// •Ï‰»‚ª‚ ‚Á‚½
+	// å¤‰åŒ–ãŒã‚ã£ãŸ
 	bool change = true;
 	while (change)
 	{
@@ -493,7 +493,7 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 		}
 	}
 
-	// {{–½—ß}, {Às‘OƒŒƒWƒXƒ^‚Ì’†}, {ÀsŒãƒŒƒWƒXƒ^‚Ì’†}}‚É‚È‚é‚æ‚¤‚Écomplete_assemblyL2‚ğì‚é
+	// {{å‘½ä»¤}, {å®Ÿè¡Œå‰ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­}, {å®Ÿè¡Œå¾Œãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­}}ã«ãªã‚‹ã‚ˆã†ã«complete_assemblyL2ã‚’ä½œã‚‹
 
 	for (int i = 0; i < asmL2_block_list.size(); i++)
 	{
@@ -518,11 +518,11 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 	
 	for (int i = 0; i < asmL2_block_list.size(); i++)
 	{
-		std::cout << "‚±‚±‚©‚çƒuƒƒbƒN" << i << "‚Ìî•ñ\n";
-		std::cout << "ƒ‰ƒxƒ‹:" << asmL2_block_list[i].label << "\n";
-		std::cout << "–½—ß:\n";
-		std::cout << "Às‘OƒŒƒWƒXƒ^:\n";
-		std::cout << "ÀsŒãƒŒƒWƒXƒ^:\n";
+		std::cout << "ã“ã“ã‹ã‚‰ãƒ–ãƒ­ãƒƒã‚¯" << i << "ã®æƒ…å ±\n";
+		std::cout << "ãƒ©ãƒ™ãƒ«:" << asmL2_block_list[i].label << "\n";
+		std::cout << "å‘½ä»¤:\n";
+		std::cout << "å®Ÿè¡Œå‰ãƒ¬ã‚¸ã‚¹ã‚¿:\n";
+		std::cout << "å®Ÿè¡Œå¾Œãƒ¬ã‚¸ã‚¹ã‚¿:\n";
 		for (int j = 0; j < asmL2_block_list[i].instruction.size(); j++)
 		{
 			for (int k = 0; k < asmL2_block_list[i].instruction[j].instruction.size(); k++)
@@ -541,13 +541,13 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 			}
 			std::cout << "\n";
 		}
-		std::cout << "‚±‚ÌƒuƒƒbƒN‚©‚çs‚­‰Â”\«‚ª‚ ‚éƒuƒƒbƒN:";
+		std::cout << "ã“ã®ãƒ–ãƒ­ãƒƒã‚¯ã‹ã‚‰è¡Œãå¯èƒ½æ€§ãŒã‚ã‚‹ãƒ–ãƒ­ãƒƒã‚¯:";
 		for (int j = 0; j < asmL2_block_list[i].out_block_num.size(); j++)
 		{
 			std::cout << asmL2_block_list[i].out_block_num[j] << " ";
 		}
 		std::cout << "\n";
-		std::cout << "‚±‚ÌƒuƒƒbƒN‚É—ˆ‚é‰Â”\«‚ª‚ ‚éƒuƒƒbƒN:";
+		std::cout << "ã“ã®ãƒ–ãƒ­ãƒƒã‚¯ã«æ¥ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ãƒ–ãƒ­ãƒƒã‚¯:";
 		for (int j = 0; j < asmL2_block_list[i].in_block_num.size(); j++)
 		{
 			std::cout << asmL2_block_list[i].in_block_num[j] << " ";

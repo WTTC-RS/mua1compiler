@@ -1,12 +1,12 @@
-// F‚ñ‚Ècppƒtƒ@ƒCƒ‹‚Åg‚¤‚Æv‚¤ŠÖ”‚ğ‚Ü‚Æ‚ß‚½“¹‹ï” 
-// Šecppƒtƒ@ƒCƒ‹‚ÅŠÖ”–¼‚ª”í‚é‚Æ‚Ü‚¸‚¢‚ç‚µ‚¢‚©‚çAŠeƒtƒ@ƒCƒ‹‚Åg‚¢‚»‚¤‚ÈŠÖ”‚ğ‚±‚±‚É‘‚­
+// è‰²ã‚“ãªcppãƒ•ã‚¡ã‚¤ãƒ«ã§ä½¿ã†ã¨æ€ã†é–¢æ•°ã‚’ã¾ã¨ã‚ãŸé“å…·ç®±
+// å„cppãƒ•ã‚¡ã‚¤ãƒ«ã§é–¢æ•°åãŒè¢«ã‚‹ã¨ã¾ãšã„ã‚‰ã—ã„ã‹ã‚‰ã€å„ãƒ•ã‚¡ã‚¤ãƒ«ã§ä½¿ã„ãã†ãªé–¢æ•°ã‚’ã“ã“ã«æ›¸ã
 
 #include <string>
 #include <stdexcept>
 
 #include "Header.h"
 
-// string‚ªint‚É•ÏŠ·‰Â”\‚È‚çtrue‚ğ•Ô‚·
+// stringãŒintã«å¤‰æ›å¯èƒ½ãªã‚‰trueã‚’è¿”ã™
 bool string_to_int_check(std::string str)
 {
     try {
@@ -22,7 +22,7 @@ bool string_to_int_check(std::string str)
     }
 }
 
-// 0~15‚ğ0~F‚É•ÏŠ·‚·‚é
+// 0~15ã‚’0~Fã«å¤‰æ›ã™ã‚‹
 std::string four_bit_DEC_to_HEX(std::string dec)
 {
     if ("0" == dec)
@@ -89,5 +89,5 @@ std::string four_bit_DEC_to_HEX(std::string dec)
     {
         return "F";
     }
-    throw std::invalid_argument("4ƒrƒbƒg‚Ì10i”‚Æ‚µ‚Ä–³Œø‚È’l‚Å‚·B‘ÎÛ‚Ì’l‚Í " + dec + " ‚Å‚·B");
+    throw std::invalid_argument("4ãƒ“ãƒƒãƒˆã®10é€²æ•°ã¨ã—ã¦ç„¡åŠ¹ãªå€¤ã§ã™ã€‚å¯¾è±¡ã®å€¤ã¯ " + dec + " ã§ã™ã€‚");
 }

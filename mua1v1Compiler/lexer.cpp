@@ -1,7 +1,7 @@
-// ƒRƒ“ƒpƒCƒ‰‚Ìš‹å‰ğÍ‚ğs‚¤cppƒtƒ@ƒCƒ‹‚Å‚·
-// ƒ\[ƒXƒR[ƒh‚ğƒg[ƒNƒ“‚É•ªŠ„‚µ‚Ü‚·
-// ƒg[ƒNƒ“‚Ì1•¶š–Ú‚ªƒ\[ƒXƒR[ƒh‚Ì‚Ç‚ÌsA‚Ç‚Ì—ñ‚É‚ ‚Á‚½‚©‚àƒZƒbƒg‚Åo—Í‚µ‚Ü‚·
-// ƒg[ƒNƒ“‚ÌˆÊ’u‚Æƒg[ƒNƒ“‚ÍŒğŒİ‚Éo—Í‚³‚ê‚Ü‚·
+// ã‚³ãƒ³ãƒ‘ã‚¤ãƒ©ã®å­—å¥è§£æã‚’è¡Œã†cppãƒ•ã‚¡ã‚¤ãƒ«ã§ã™
+// ã‚½ãƒ¼ã‚¹ã‚³ãƒ¼ãƒ‰ã‚’ãƒˆãƒ¼ã‚¯ãƒ³ã«åˆ†å‰²ã—ã¾ã™
+// ãƒˆãƒ¼ã‚¯ãƒ³ã®1æ–‡å­—ç›®ãŒã‚½ãƒ¼ã‚¹ã‚³ãƒ¼ãƒ‰ã®ã©ã®è¡Œã€ã©ã®åˆ—ã«ã‚ã£ãŸã‹ã‚‚ã‚»ãƒƒãƒˆã§å‡ºåŠ›ã—ã¾ã™
+// ãƒˆãƒ¼ã‚¯ãƒ³ã®ä½ç½®ã¨ãƒˆãƒ¼ã‚¯ãƒ³ã¯äº¤äº’ã«å‡ºåŠ›ã•ã‚Œã¾ã™
 
 
 #include <string>
@@ -13,32 +13,32 @@
 #include "Header.h"
 
 
-// š‹å‰ğÍ‚ğs‚¤
+// å­—å¥è§£æã‚’è¡Œã†
 std::vector<std::string> lexer(std::vector<std::string> source_code)
 {
-    // o—Í‚·‚éƒg[ƒNƒ“•ÏŠ·Œã‚ÌƒR[ƒh
+    // å‡ºåŠ›ã™ã‚‹ãƒˆãƒ¼ã‚¯ãƒ³å¤‰æ›å¾Œã®ã‚³ãƒ¼ãƒ‰
 	std::vector<std::string> lexer_ed;
 
-    // 1•¶š‚¸‚Â•ªŠ„‚·‚é
+    // 1æ–‡å­—ãšã¤åˆ†å‰²ã™ã‚‹
     std::vector<char> one_char;
 
-    // •¶š‚Ìs‚Æ—ñ
+    // æ–‡å­—ã®è¡Œã¨åˆ—
     std::vector<std::string> one_char_place;
 
-    // •¶š‡‘Ì’†‚Ìƒg[ƒNƒ“
+    // æ–‡å­—åˆä½“ä¸­ã®ãƒˆãƒ¼ã‚¯ãƒ³
     std::string token = "";
 
-    // ƒg[ƒNƒ“‚Æ‚µ‚Ä•ªŠ„‚·‚é•¶š
+    // ãƒˆãƒ¼ã‚¯ãƒ³ã¨ã—ã¦åˆ†å‰²ã™ã‚‹æ–‡å­—
     std::array<char, 15> token_trigger1 = { ',' , '+', '-' , '*' , '/' , '%' , '(' , ')' , '{' , '}' , '[' , ']' , '=' , '>' , '<' };
     std::array<std::string, 4> token_trigger2 = { "==" , "!=" , ">=" , "<=" };
 
 
-    // 1•¶š‚¸‚Â•ªŠ„‚µ‚Ä•¶š‚ÆêŠ‚ğ“ü‚ê‚Ä‚­
+    // 1æ–‡å­—ãšã¤åˆ†å‰²ã—ã¦æ–‡å­—ã¨å ´æ‰€ã‚’å…¥ã‚Œã¦ã
     for (int i = 0; i < source_code.size(); i++)
     {
         for (int j = 0; j < source_code[i].size(); j++)
         {
-            // ƒRƒƒ“ƒg‚Ìê‡‚Í“o˜^‚µ‚È‚¢
+            // ã‚³ãƒ¡ãƒ³ãƒˆã®å ´åˆã¯ç™»éŒ²ã—ãªã„
             if (j + 1 < source_code[i].size())
             {
                 if ('/' == source_code[i][j] && '/' == source_code[i][j + 1])
@@ -48,16 +48,16 @@ std::vector<std::string> lexer(std::vector<std::string> source_code)
             }
 
             one_char.push_back(source_code[i][j]);
-            one_char_place.push_back("s:" + std::to_string(i + 1) + " —ñ:" + std::to_string(j + 1));
+            one_char_place.push_back("è¡Œ:" + std::to_string(i + 1) + " åˆ—:" + std::to_string(j + 1));
         }
         one_char.push_back(' ');
-        one_char_place.push_back("s:" + std::to_string(i + 1) + " —ñ:" + std::to_string(source_code[i].size() + 1));
+        one_char_place.push_back("è¡Œ:" + std::to_string(i + 1) + " åˆ—:" + std::to_string(source_code[i].size() + 1));
     }
 
-    // ƒg[ƒNƒ“’PˆÊ‚É•ÏŠ·‚·‚é
+    // ãƒˆãƒ¼ã‚¯ãƒ³å˜ä½ã«å¤‰æ›ã™ã‚‹
     for (int i = 0; i < one_char.size(); i++)
     {
-        // •ªŠ„‚·‚é•¶š‚¾‚Á‚½‚È‚ç token ‚É1•¶š‚ğ’Ç‰Á‚·‚é‘O‚Écontinue‚·‚é
+        // åˆ†å‰²ã™ã‚‹æ–‡å­—ã ã£ãŸãªã‚‰ token ã«1æ–‡å­—ã‚’è¿½åŠ ã™ã‚‹å‰ã«continueã™ã‚‹
         bool token_hit = false;
 
         if (' ' == one_char[i])
@@ -90,7 +90,7 @@ std::vector<std::string> lexer(std::vector<std::string> source_code)
                     lexer_ed.push_back(token_trigger2[j]);
                     lexer_ed.push_back(one_char_place[i]);
                     token_hit = true;
-                    //‚±‚Ìfor“à‚Å‚Í==‚È‚Ç‚Ì2•¶š‚Ì‰‰Zq‚ğˆµ‚Á‚Ä‚¢‚é‚½‚ßA2•¶š•ªi‚ğ“®‚©‚·‚½‚ß‚É‚±‚±‚Åi++‚·‚é
+                    //ã“ã®forå†…ã§ã¯==ãªã©ã®2æ–‡å­—ã®æ¼”ç®—å­ã‚’æ‰±ã£ã¦ã„ã‚‹ãŸã‚ã€2æ–‡å­—åˆ†iã‚’å‹•ã‹ã™ãŸã‚ã«ã“ã“ã§i++ã™ã‚‹
                     i++;
                 }
             }

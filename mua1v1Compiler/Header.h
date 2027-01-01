@@ -19,7 +19,7 @@ inline void check_instruction_size(const std::vector<std::string>& instruction)
 {
 	if (instruction.empty())
 	{
-		throw std::invalid_argument("–½—ß‚ª‹ó‚Å‚·B");
+		throw std::invalid_argument("å‘½ä»¤ãŒç©ºã§ã™ã€‚");
 	}
 	const auto& op = instruction[0];
 	std::size_t required = 3;
@@ -37,7 +37,7 @@ inline void check_instruction_size(const std::vector<std::string>& instruction)
 	}
 	if (instruction.size() < required)
 	{
-		throw std::invalid_argument("ƒIƒyƒ‰ƒ“ƒh‚ª•s‘«‚µ‚Ä‚¢‚Ü‚·B‘ÎÛ‚Ì–½—ß‚Í " + op + " ‚Å‚·B");
+		throw std::invalid_argument("ã‚ªãƒšãƒ©ãƒ³ãƒ‰ãŒä¸è¶³ã—ã¦ã„ã¾ã™ã€‚å¯¾è±¡ã®å‘½ä»¤ã¯ " + op + " ã§ã™ã€‚");
 	}
 }
 
@@ -50,10 +50,10 @@ std::vector<std::vector<std::vector<std::string>>> assemblerL3(std::vector<std::
 std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string>);
 
 
-// string‚ªint‚É•ÏŠ·‰Â”\‚È‚çtrue‚ğ•Ô‚·
+// stringãŒintã«å¤‰æ›å¯èƒ½ãªã‚‰trueã‚’è¿”ã™
 bool string_to_int_check(std::string);
 
-// 0~15‚ğ0~F‚É•ÏŠ·‚·‚é
+// 0~15ã‚’0~Fã«å¤‰æ›ã™ã‚‹
 std::string four_bit_DEC_to_HEX(std::string);
 
 #endif

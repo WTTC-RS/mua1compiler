@@ -1,6 +1,6 @@
 // CREDJXXXVII_to_mcfunction.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
-// 0~F‚Ìcsv‚Å‘‚©‚ê‚½CREDJXXXVII‚ÌƒvƒƒOƒ‰ƒ€‚ğ’M‚Æ‚µ‚Äİ’u‚Å‚«‚émcfunctionƒtƒ@ƒCƒ‹‚É•ÏŠ·‚µ‚Ü‚·
+// 0~Fã®csvã§æ›¸ã‹ã‚ŒãŸCREDJXXXVIIã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚’æ¨½ã¨ã—ã¦è¨­ç½®ã§ãã‚‹mcfunctionãƒ•ã‚¡ã‚¤ãƒ«ã«å¤‰æ›ã—ã¾ã™
 
 
 
@@ -17,7 +17,7 @@
 #include <windows.h>
 #include <commdlg.h>
 
-// CSVƒtƒ@ƒCƒ‹“Ç‚İ‚İ
+// CSVãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿
 bool readCSV(std::vector<std::string>& data)
 {
     wchar_t filename[MAX_PATH] = L"msa3_program.csv";
@@ -26,26 +26,26 @@ bool readCSV(std::vector<std::string>& data)
     dialog.lStructSize = sizeof(dialog);
     dialog.lpstrFile = filename;
     dialog.nMaxFile = MAX_PATH;
-    dialog.lpstrFilter = L"CSVƒtƒ@ƒCƒ‹ (*.csv)\0*.csv\0";
+    dialog.lpstrFilter = L"CSVãƒ•ã‚¡ã‚¤ãƒ« (*.csv)\0*.csv\0";
     dialog.Flags = OFN_FILEMUSTEXIST;
 
-    // ƒtƒ@ƒCƒ‹‘I‘ğ
+    // ãƒ•ã‚¡ã‚¤ãƒ«é¸æŠ
     if (!GetOpenFileNameW(&dialog))
     {
         if (CommDlgExtendedError() != 0)
         {
-            throw std::runtime_error("ƒtƒ@ƒCƒ‹‚Ì‘I‘ğ‚É¸”s‚µ‚Ü‚µ‚½B");
+            throw std::runtime_error("ãƒ•ã‚¡ã‚¤ãƒ«ã®é¸æŠã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
         }
         return false;
     }
 
-    // ƒtƒ@ƒCƒ‹‚ğŠJ‚­
+    // ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
     std::ifstream file;
     file.open(filename);
 
     if (!file.is_open())
     {
-        throw std::runtime_error("“ü—Íƒtƒ@ƒCƒ‹‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½B");
+        throw std::runtime_error("å…¥åŠ›ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸã€‚");
     }
 
     std::string line;
@@ -57,13 +57,13 @@ bool readCSV(std::vector<std::string>& data)
 
     if (file.bad() || !file.eof())
     {
-        throw std::runtime_error("“ü—Íƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½B");
+        throw std::runtime_error("å…¥åŠ›ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
     }
     return true;
 }
 
 
-// CSVƒtƒ@ƒCƒ‹‘‚«‚İ
+// CSVãƒ•ã‚¡ã‚¤ãƒ«æ›¸ãè¾¼ã¿
 void writeCSV(const std::vector<std::string>& data)
 {
     wchar_t filename[MAX_PATH] = L"romcode.mcfunction";
@@ -72,23 +72,23 @@ void writeCSV(const std::vector<std::string>& data)
     dialog.lStructSize = sizeof(dialog);
     dialog.lpstrFile = filename;
     dialog.nMaxFile = MAX_PATH;
-    dialog.lpstrFilter = L"mcfunctionƒtƒ@ƒCƒ‹ (*.mcfunction)\0*.mcfunction\0";
+    dialog.lpstrFilter = L"mcfunctionãƒ•ã‚¡ã‚¤ãƒ« (*.mcfunction)\0*.mcfunction\0";
     dialog.lpstrDefExt = L"mcfunction";
     dialog.Flags = OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT;
 
-    // •Û‘¶æ‘I‘ğ
+    // ä¿å­˜å…ˆé¸æŠ
     if (!GetSaveFileNameW(&dialog))
     {
         return;
     }
 
-    // ƒtƒ@ƒCƒ‹‚ğŠJ‚­
+    // ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
     std::ofstream file;
     file.open(filename);
 
     if (!file.is_open())
     {
-        std::cout << "•Û‘¶ƒGƒ‰[\n";
+        std::cout << "ä¿å­˜ã‚¨ãƒ©ãƒ¼\n";
         return;
     }
 
@@ -98,7 +98,7 @@ void writeCSV(const std::vector<std::string>& data)
     }
 }
 
-// string‚ªint‚É•ÏŠ·‰Â”\‚È‚çtrue‚ğ•Ô‚·
+// stringãŒintã«å¤‰æ›å¯èƒ½ãªã‚‰trueã‚’è¿”ã™
 bool string_to_int_check(std::string str)
 {
     try {
@@ -114,7 +114,7 @@ bool string_to_int_check(std::string str)
     }
 }
 
-// À•WŒvZ
+// åº§æ¨™è¨ˆç®—
 std::array<int, 2> pos_calculation(int line_number, std::string first_direction, int first_direction_limit, std::string second_direction, int x_start, long long x_step_move, int z_start, long long z_step_move)
 {
     int first_direction_step = line_number % first_direction_limit;
@@ -171,12 +171,12 @@ std::array<int, 2> pos_calculation(int line_number, std::string first_direction,
     }
     if (x_pos < INT_MIN || x_pos > INT_MAX || z_pos < INT_MIN || z_pos > INT_MAX)
     {
-        throw std::out_of_range("ROM‚Ì”z’uÀ•W‚ª”ÍˆÍŠO‚Å‚·B");
+        throw std::out_of_range("ROMã®é…ç½®åº§æ¨™ãŒç¯„å›²å¤–ã§ã™ã€‚");
     }
     return std::array<int, 2> {static_cast<int>(x_pos), static_cast<int>(z_pos)};
 }
 
-// string ‚ğƒJƒ“ƒ}‚ÌŠ‚Å•Ê—v‘f‚Ì array ‚É‚·‚é
+// string ã‚’ã‚«ãƒ³ãƒã®æ‰€ã§åˆ¥è¦ç´ ã® array ã«ã™ã‚‹
 std::vector<std::string> comma_separate(std::string STR)
 {
     std::stringstream inst_STR(STR);
@@ -193,7 +193,7 @@ std::vector<std::string> comma_separate(std::string STR)
     return v;
 }
 
-// ’M‚Ì’†‚ÌƒAƒCƒeƒ€‚Ì”‚ğŒvZ‚·‚é
+// æ¨½ã®ä¸­ã®ã‚¢ã‚¤ãƒ†ãƒ ã®æ•°ã‚’è¨ˆç®—ã™ã‚‹
 std::string item_in_barrel(std::string signal_power)
 {
     if ("0" == signal_power)
@@ -260,14 +260,14 @@ std::string item_in_barrel(std::string signal_power)
     {
         return "64";
     }
-    throw std::invalid_argument("M†‹­“x‚ª–³Œø‚Å‚·B‘ÎÛ‚Ì’l‚Í " + signal_power + " ‚Å‚·B");
+    throw std::invalid_argument("ä¿¡å·å¼·åº¦ãŒç„¡åŠ¹ã§ã™ã€‚å¯¾è±¡ã®å€¤ã¯ " + signal_power + " ã§ã™ã€‚");
 }
 
 
-// ƒƒCƒ“ˆ—
+// ãƒ¡ã‚¤ãƒ³å‡¦ç†
 int main() try
 {
-    // CSV“Ç‚İ‚İ
+    // CSVèª­ã¿è¾¼ã¿
     std::vector<std::string> input_data;
     if (!readCSV(input_data))
     {
@@ -275,26 +275,26 @@ int main() try
     }
     if (input_data.empty())
     {
-        throw std::invalid_argument("CSVƒtƒ@ƒCƒ‹‚ª‹ó‚Å‚·B");
+        throw std::invalid_argument("CSVãƒ•ã‚¡ã‚¤ãƒ«ãŒç©ºã§ã™ã€‚");
     }
     if (4 > input_data.size())
     {
-        throw std::invalid_argument("CSVƒtƒ@ƒCƒ‹‚Éƒwƒbƒ_[‚Ü‚½‚ÍROMƒf[ƒ^‚ª‚ ‚è‚Ü‚¹‚ñB");
+        throw std::invalid_argument("CSVãƒ•ã‚¡ã‚¤ãƒ«ã«ãƒ˜ãƒƒãƒ€ãƒ¼ã¾ãŸã¯ROMãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã¾ã›ã‚“ã€‚");
     }
 
-    // mcfunction‚É‘‚«‚Ş“à—e
+    // mcfunctionã«æ›¸ãè¾¼ã‚€å†…å®¹
     std::vector<std::string> output_data;
 
-    // ƒvƒƒOƒ‰ƒ€ƒtƒ@ƒCƒ‹‚Ìæ“ª‚Ìİ’è’l‚ğ“Ç‚İ‚İ
+    // ãƒ—ãƒ­ã‚°ãƒ©ãƒ ãƒ•ã‚¡ã‚¤ãƒ«ã®å…ˆé ­ã®è¨­å®šå€¤ã‚’èª­ã¿è¾¼ã¿
     std::vector<std::string> HEADER0 = comma_separate(input_data[0]);
     std::vector<std::string> HEADER1 = comma_separate(input_data[1]);
     std::vector<std::string> HEADER2 = comma_separate(input_data[2]);
     if (3 != HEADER0.size() || 2 != HEADER1.size() || 3 != HEADER2.size())
     {
-        throw std::invalid_argument("CSVƒwƒbƒ_[‚Ì€–Ú”‚ª³‚µ‚­‚ ‚è‚Ü‚¹‚ñB");
+        throw std::invalid_argument("CSVãƒ˜ãƒƒãƒ€ãƒ¼ã®é …ç›®æ•°ãŒæ­£ã—ãã‚ã‚Šã¾ã›ã‚“ã€‚");
     }
 
-    // “Ç‚ñ‚¾“à—e‚ª‚¨‚©‚µ‚¯‚ê‚ÎI—¹
+    // èª­ã‚“ã å†…å®¹ãŒãŠã‹ã—ã‘ã‚Œã°çµ‚äº†
     for (int i = 0; i < 3; i++)
     {
         if (string_to_int_check(HEADER0[i]))
@@ -303,7 +303,7 @@ int main() try
         }
         else
         {
-            throw std::invalid_argument("ŠJnÀ•W‚ª–³Œø‚Å‚·B");
+            throw std::invalid_argument("é–‹å§‹åº§æ¨™ãŒç„¡åŠ¹ã§ã™ã€‚");
         }
     }
     for (int i = 0; i < 2; i++)
@@ -314,7 +314,7 @@ int main() try
         }
         else
         {
-            throw std::invalid_argument("•ûŒü‚Ìw’è‚ª–³Œø‚Å‚·B");
+            throw std::invalid_argument("æ–¹å‘ã®æŒ‡å®šãŒç„¡åŠ¹ã§ã™ã€‚");
         }
     }
     for (int i = 0; i < 3; i++)
@@ -325,67 +325,67 @@ int main() try
         }
         else
         {
-            throw std::invalid_argument("ˆÚ“®ŠÔŠu‚Ü‚½‚ÍÜ‚è•Ô‚µ‰ñ”‚ª–³Œø‚Å‚·B");
+            throw std::invalid_argument("ç§»å‹•é–“éš”ã¾ãŸã¯æŠ˜ã‚Šè¿”ã—å›æ•°ãŒç„¡åŠ¹ã§ã™ã€‚");
         }
     }
 
-    // XŠJnÀ•W
+    // Xé–‹å§‹åº§æ¨™
     int x_start_pos = std::stoi(HEADER0[0]);
 
-    // YŠJnÀ•W
+    // Yé–‹å§‹åº§æ¨™
     int y_start_pos = std::stoi(HEADER0[1]);
 
-    // ZŠJnÀ•W
+    // Zé–‹å§‹åº§æ¨™
     int z_start_pos = std::stoi(HEADER0[2]);
 
-    // Å‰‚ÉL‚Î‚·•ûŠp
+    // æœ€åˆã«ä¼¸ã°ã™æ–¹è§’
     std::string first_direction = HEADER1[0];
 
-    // Ü‚è•Ô‚·•ûŠp
+    // æŠ˜ã‚Šè¿”ã™æ–¹è§’
     std::string second_direction = HEADER1[1];
     if (first_direction[1] == second_direction[1])
     {
-        throw std::invalid_argument("ROM‚Ì”z’u•ûŒü‚É‚ÍˆÙ‚È‚é²‚ğw’è‚µ‚Ä‚­‚¾‚³‚¢B");
+        throw std::invalid_argument("ROMã®é…ç½®æ–¹å‘ã«ã¯ç•°ãªã‚‹è»¸ã‚’æŒ‡å®šã—ã¦ãã ã•ã„ã€‚");
     }
 
-    // x‚Ì’M‚ÌˆÚ“®‹——£
+    // xã®æ¨½ã®ç§»å‹•è·é›¢
     int x_step_move = std::stoi(HEADER2[0]);
 
-    // z‚Ì’M‚ÌˆÚ“®‹——£
+    // zã®æ¨½ã®ç§»å‹•è·é›¢
     int z_step_move = std::stoi(HEADER2[1]);
 
-    // Ü‚è•Ô‚·‚Ü‚Å‚Ì’M”
+    // æŠ˜ã‚Šè¿”ã™ã¾ã§ã®æ¨½æ•°
     int limit_step = std::stoi(HEADER2[2]);
     if (limit_step <= 0)
     {
-        throw std::invalid_argument("Ü‚è•Ô‚µ‰ñ”‚Í1ˆÈã‚É‚µ‚Ä‚­‚¾‚³‚¢B");
+        throw std::invalid_argument("æŠ˜ã‚Šè¿”ã—å›æ•°ã¯1ä»¥ä¸Šã«ã—ã¦ãã ã•ã„ã€‚");
     }
 
-    // ¡‚©‚ç•ÏŠ·‚·‚és‚Ì“à—e
+    // ä»Šã‹ã‚‰å¤‰æ›ã™ã‚‹è¡Œã®å†…å®¹
     std::vector<std::string> rom_line;
 
-    // yÀ•W‚ÌŒvZŒ‹‰Ê‚ğ“ü‚ê‚é
+    // yåº§æ¨™ã®è¨ˆç®—çµæœã‚’å…¥ã‚Œã‚‹
     int y_pos;
 
-    // ’M‚É“ü‚ê‚éƒAƒCƒeƒ€‚Ì”
+    // æ¨½ã«å…¥ã‚Œã‚‹ã‚¢ã‚¤ãƒ†ãƒ ã®æ•°
     std::string barrel_item;
 
-    // •ÏŠ·Œã‚ÌƒRƒ}ƒ“ƒh‚ğ“ü‚ê‚Ä‚­
+    // å¤‰æ›å¾Œã®ã‚³ãƒãƒ³ãƒ‰ã‚’å…¥ã‚Œã¦ã
     std::string output_command;
 
 
-    // “à—e‚ğ•\¦
-    std::cout << "“Ç‚İ‚ñ‚¾CREDJXXXVIIƒvƒƒOƒ‰ƒ€ƒtƒ@ƒCƒ‹\n";
+    // å†…å®¹ã‚’è¡¨ç¤º
+    std::cout << "èª­ã¿è¾¼ã‚“ã CREDJXXXVIIãƒ—ãƒ­ã‚°ãƒ©ãƒ ãƒ•ã‚¡ã‚¤ãƒ«\n";
     for (const auto& line : input_data)
     {
         std::cout << line << '\n';
     }
 
 
-    // mcfunction‚É•ÏŠ·
+    // mcfunctionã«å¤‰æ›
     if (y_start_pos < INT_MIN + 14 || input_data.size() - 4 > INT_MAX)
     {
-        throw std::out_of_range("ROM‚Ì”z’uÀ•W‚Ü‚½‚Ís”Ô†‚ª”ÍˆÍŠO‚Å‚·B");
+        throw std::out_of_range("ROMã®é…ç½®åº§æ¨™ã¾ãŸã¯è¡Œç•ªå·ãŒç¯„å›²å¤–ã§ã™ã€‚");
     }
     for (std::size_t i = 3; i < input_data.size(); i++)
     {
@@ -393,7 +393,7 @@ int main() try
         rom_line = comma_separate(input_data[i]);
         if (8 != rom_line.size())
         {
-            throw std::invalid_argument("ROMƒf[ƒ^‚ÌŠes‚Í8Œ…‚Ì16i”‚Å‹Lq‚µ‚Ä‚­‚¾‚³‚¢B");
+            throw std::invalid_argument("ROMãƒ‡ãƒ¼ã‚¿ã®å„è¡Œã¯8æ¡ã®16é€²æ•°ã§è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚");
         }
         for (int j = 0; j < 8; j++)
         {
@@ -412,7 +412,7 @@ int main() try
     }
 
 
-    // CSV•Û‘¶
+    // CSVä¿å­˜
     writeCSV(output_data);
 
     return 0;
