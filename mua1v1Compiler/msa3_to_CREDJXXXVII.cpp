@@ -1,4 +1,4 @@
-// 0~F‚Ìcsv‚Å‘‚©‚ê‚½msa3‚ÌƒvƒƒOƒ‰ƒ€‚ğCREDJXXXVII‚ÌROM‚ÌŒ`®‚É‡‚¤Œ`‚Ì0~F‚Ìcsvƒtƒ@ƒCƒ‹‚É•ÏŠ·‚µ‚Ü‚·
+// 0~Fã®csvã§æ›¸ã‹ã‚ŒãŸmsa3ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚’CREDJXXXVIIã®ROMã®å½¢å¼ã«åˆã†å½¢ã®0~Fã®csvãƒ•ã‚¡ã‚¤ãƒ«ã«å¤‰æ›ã—ã¾ã™
 
 #include <iostream>
 #include <fstream>
@@ -7,13 +7,14 @@
 #include <filesystem>
 #include <array>
 #include <sstream>
+#include <stdexcept>
 
 #include <windows.h>
 #include <commdlg.h>
 
 #include "Header.h"
 
-// 0~F‚ğ0000~1111‚É•ÏŠ·‚·‚é
+// 0~Fã‚’0000~1111ã«å¤‰æ›ã™ã‚‹
 std::array<int, 4> four_bit_HEX_to_BIN(std::string hex)
 {
     if ("0" == hex)
@@ -80,9 +81,10 @@ std::array<int, 4> four_bit_HEX_to_BIN(std::string hex)
     {
         return std::array<int, 4> { 1, 1, 1, 1 };
     }
+    throw std::invalid_argument("4ãƒ“ãƒƒãƒˆã®16é€²æ•°ã¨ã—ã¦ç„¡åŠ¹ãªå€¤ã§ã™ã€‚å¯¾è±¡ã®å€¤ã¯ " + hex + " ã§ã™ã€‚");
 }
 
-// 0~F‚Ì16i”2Œ…‚©‚ç2i”8Œ…‚É•ÏŠ·‚·‚é
+// 0~Fã®16é€²æ•°2æ¡ã‹ã‚‰2é€²æ•°8æ¡ã«å¤‰æ›ã™ã‚‹
 std::array<int, 8> one_byte_HEX_to_BIN(std::array<std::string, 2> hex)
 {
     std::array<int, 4> hi = four_bit_HEX_to_BIN(hex[0]);
@@ -92,35 +94,35 @@ std::array<int, 8> one_byte_HEX_to_BIN(std::array<std::string, 2> hex)
 }
 
 
-// ƒƒCƒ“ˆ—
+// ãƒ¡ã‚¤ãƒ³å‡¦ç†
 std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data)
 {
-    // V‚µ‚¢CSV‚É‘‚«‚Ş“à—e
+    // æ–°ã—ã„CSVã«æ›¸ãè¾¼ã‚€å†…å®¹
     std::vector<std::string> output_data;
     output_data.push_back("0,0,0");
     output_data.push_back("+X,+Z");
     output_data.push_back("2,2,32");
 
-    // o—Í‚·‚é–½—ß•”•ª‚Ìs”
+    // å‡ºåŠ›ã™ã‚‹å‘½ä»¤éƒ¨åˆ†ã®è¡Œæ•°
     int output_line = input_data.size() / 2;
     if (1 == input_data.size() % 2)
     {
         output_line += 1;
     }
 
-    // •ÏŠ·’†‚ÌROM1s•ª‚Ìî•ñ
+    // å¤‰æ›ä¸­ã®ROM1è¡Œåˆ†ã®æƒ…å ±
     std::array<int, 8> barrel = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-    // msa3–½—ß‚ğ1Byte‚¸‚Â2i”‚É•ÏŠ·‚µ‚Ä’M‚ÌM†‹­“x‚ğŒvZ‚·‚é
+    // msa3å‘½ä»¤ã‚’1Byteãšã¤2é€²æ•°ã«å¤‰æ›ã—ã¦æ¨½ã®ä¿¡å·å¼·åº¦ã‚’è¨ˆç®—ã™ã‚‹
     std::array<int, 8> one_byte_array = {};
 
-    // CREDJXXXVII‚ÌROM1s‚ÌŒ`‚É•ÏŠ·‚µ‚½string
+    // CREDJXXXVIIã®ROM1è¡Œã®å½¢ã«å¤‰æ›ã—ãŸstring
     std::string rom_one_line;
 
-    // msa3‚ğCREDJXXXVII‚ÌROMŒ`®‚É•ÏŠ·‚·‚é
+    // msa3ã‚’CREDJXXXVIIã®ROMå½¢å¼ã«å¤‰æ›ã™ã‚‹
     for (int i = 0; i < output_line; i++)
     {
-        // 0n‚Ü‚è‚Å‹ô””Ô–Ú‚Ìmsa3–½—ß‚ğƒJƒ“ƒ}‚Å•Ê—v‘f‚Ì”z—ñ‚É‚·‚é
+        // 0å§‹ã¾ã‚Šã§å¶æ•°ç•ªç›®ã®msa3å‘½ä»¤ã‚’ã‚«ãƒ³ãƒã§åˆ¥è¦ç´ ã®é…åˆ—ã«ã™ã‚‹
 
         std::string instruction = input_data[i * 2];
         std::stringstream inst_stream(instruction);
@@ -130,13 +132,17 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
         {
             inst_vector.push_back(value);
         }
+        if (inst_vector.size() != 4 || instruction.back() == ',')
+        {
+            throw std::invalid_argument("æ©Ÿæ¢°èªå‘½ä»¤ãŒç„¡åŠ¹ã§ã™ã€‚");
+        }
 
-        // 0n‚Ü‚è‚Å‹ô””Ô–Ú‚Ìmsa3–½—ß‚ÌãˆÊ8bit‚ğ barrel ‚É‘‚«‚Ş
+        // 0å§‹ã¾ã‚Šã§å¶æ•°ç•ªç›®ã®msa3å‘½ä»¤ã®ä¸Šä½8bitã‚’ barrel ã«æ›¸ãè¾¼ã‚€
 
         one_byte_array = one_byte_HEX_to_BIN({ inst_vector[0], inst_vector[1] });
         barrel = one_byte_array;
 
-        // 0n‚Ü‚è‚Å‹ô””Ô–Ú‚Ìmsa3–½—ß‚Ì‰ºˆÊ8bit‚ğ barrel ‚É‘‚«‚Ş
+        // 0å§‹ã¾ã‚Šã§å¶æ•°ç•ªç›®ã®msa3å‘½ä»¤ã®ä¸‹ä½8bitã‚’ barrel ã«æ›¸ãè¾¼ã‚€
 
         one_byte_array = one_byte_HEX_to_BIN({ inst_vector[2], inst_vector[3] });
         for (int j = 0; j < 8; j++)
@@ -144,9 +150,9 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
             barrel[j] += one_byte_array[j] * 2;
         }
 
-        // 0n‚Ü‚è‚ÅŠï””Ô–Ú‚Ìmsa3–½—ß‚ğƒJƒ“ƒ}‚Å•Ê—v‘f‚Ì”z—ñ‚É‚·‚é
+        // 0å§‹ã¾ã‚Šã§å¥‡æ•°ç•ªç›®ã®msa3å‘½ä»¤ã‚’ã‚«ãƒ³ãƒã§åˆ¥è¦ç´ ã®é…åˆ—ã«ã™ã‚‹
 
-        // Šï””Ô–Ú‚Ìs‚ª‘¶İ‚·‚é‚©Šm”F‚·‚é
+        // å¥‡æ•°ç•ªç›®ã®è¡ŒãŒå­˜åœ¨ã™ã‚‹ã‹ç¢ºèªã™ã‚‹
         if ((1 != input_data.size() % 2) || (output_line != i + 1))
         {
             std::string instruction = input_data[i * 2 + 1];
@@ -157,8 +163,12 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
             {
                 inst_vector.push_back(value);
             }
+            if (inst_vector.size() != 4 || instruction.back() == ',')
+            {
+                throw std::invalid_argument("æ©Ÿæ¢°èªå‘½ä»¤ãŒç„¡åŠ¹ã§ã™ã€‚");
+            }
 
-            // 0n‚Ü‚è‚ÅŠï””Ô–Ú‚Ìmsa3–½—ß‚ÌãˆÊ8bit‚ğ barrel ‚É‘‚«‚Ş
+            // 0å§‹ã¾ã‚Šã§å¥‡æ•°ç•ªç›®ã®msa3å‘½ä»¤ã®ä¸Šä½8bitã‚’ barrel ã«æ›¸ãè¾¼ã‚€
 
             one_byte_array = one_byte_HEX_to_BIN({ inst_vector[0], inst_vector[1] });
             for (int j = 0; j < 8; j++)
@@ -166,7 +176,7 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
                 barrel[j] += one_byte_array[j] * 4;
             }
 
-            // 0n‚Ü‚è‚ÅŠï””Ô–Ú‚Ìmsa3–½—ß‚Ì‰ºˆÊ8bit‚ğ barrel ‚É‘‚«‚Ş
+            // 0å§‹ã¾ã‚Šã§å¥‡æ•°ç•ªç›®ã®msa3å‘½ä»¤ã®ä¸‹ä½8bitã‚’ barrel ã«æ›¸ãè¾¼ã‚€
 
             one_byte_array = one_byte_HEX_to_BIN({ inst_vector[2], inst_vector[3] });
             for (int j = 0; j < 8; j++)
@@ -175,13 +185,13 @@ std::vector<std::string> msa3_to_CREDJXXXVII(std::vector<std::string> input_data
             }
         }
 
-        // •ÏŠ·Œ‹‰Ê‚ğCSV‚Æ‚µ‚Äo—Í‚·‚é output_data ‚É’Ç‰Á‚µ‚Ä‚¢‚­
+        // å¤‰æ›çµæœã‚’CSVã¨ã—ã¦å‡ºåŠ›ã™ã‚‹ output_data ã«è¿½åŠ ã—ã¦ã„ã
 
         rom_one_line = "";
         for (int j = 0; j < 8; j++)
         {
             rom_one_line += four_bit_DEC_to_HEX(std::to_string(barrel[j]));
-            // ÅŒã‚Ìƒ‹[ƒv‚Å‚ÍƒJƒ“ƒ}‚ğ’Ç‰Á‚µ‚È‚¢
+            // æœ€å¾Œã®ãƒ«ãƒ¼ãƒ—ã§ã¯ã‚«ãƒ³ãƒã‚’è¿½åŠ ã—ãªã„
             if (7 != j)
             {
                 rom_one_line += ',';

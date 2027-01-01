@@ -1,38 +1,54 @@
-// ƒAƒZƒ“ƒuƒŠL2‚ğƒAƒZƒ“ƒuƒŠL1‚É•ÏŠ·‚·‚écppƒtƒ@ƒCƒ‹‚Å‚·
-// –½—ß‚ÆƒŒƒWƒXƒ^‚Ì”z’u‚ğó‚¯æ‚èAƒ‰ƒxƒ‹ˆÈŠO‚ğ‹@ŠBŒê‚É‚Ù‚Ú1‘Î1‚Å‘Î‰‚·‚éƒAƒZƒ“ƒuƒŠ‚É•ÏŠ·‚µ‚Ü‚·
-// o—Í‚Í‚»‚Ì‚Ü‚ÜassemblerL1.cpp‚É‘—‚ê‚é‚æ‚¤‚ÈŒ`‚É‚È‚Á‚Ä‚¢‚Ü‚·
-// ƒŒƒWƒXƒ^15”Ô’n‚ÍƒŒƒWƒXƒ^ŠÇ—‚Ìƒƒ‚ƒŠƒAƒNƒZƒX—p‚É—pˆÓ‚³‚ê‚Ä‚¢‚Ü‚·
+// ã‚¢ã‚»ãƒ³ãƒ–ãƒªL2ã‚’ã‚¢ã‚»ãƒ³ãƒ–ãƒªL1ã«å¤‰æ›ã™ã‚‹cppãƒ•ã‚¡ã‚¤ãƒ«ã§ã™
+// å‘½ä»¤ã¨ãƒ¬ã‚¸ã‚¹ã‚¿ã®é…ç½®ã‚’å—ã‘å–ã‚Šã€ãƒ©ãƒ™ãƒ«ä»¥å¤–ã‚’æ©Ÿæ¢°èªã«ã»ã¼1å¯¾1ã§å¯¾å¿œã™ã‚‹ã‚¢ã‚»ãƒ³ãƒ–ãƒªã«å¤‰æ›ã—ã¾ã™
+// å‡ºåŠ›ã¯ãã®ã¾ã¾assemblerL1.cppã«é€ã‚Œã‚‹ã‚ˆã†ãªå½¢ã«ãªã£ã¦ã„ã¾ã™
+// ãƒ¬ã‚¸ã‚¹ã‚¿15ç•ªåœ°ã¯ãƒ¬ã‚¸ã‚¹ã‚¿ç®¡ç†ã®ãƒ¡ãƒ¢ãƒªã‚¢ã‚¯ã‚»ã‚¹ç”¨ã«ç”¨æ„ã•ã‚Œã¦ã„ã¾ã™
 
 #include <string>
 #include <vector>
 #include <array>
 #include <algorithm>
 #include <iterator>
+#include <stdexcept>
 
 #include "Header.h"
 
 #include <iostream>
 
+static std::string register_number(const std::vector<std::string>& registers, const std::string& variable)
+{
+	auto reg = std::find(registers.begin(), registers.end(), variable);
+	if (reg == registers.end())
+	{
+		throw std::runtime_error("ãƒ¬ã‚¸ã‚¹ã‚¿ãŒå‰²ã‚Šå½“ã¦ã‚‰ã‚Œã¦ã„ãªã„å¤‰æ•°ãŒã‚ã‚Šã¾ã™ã€‚å¯¾è±¡ã®å¤‰æ•°ã¯ " + variable + " ã§ã™ã€‚");
+	}
+	return std::to_string(std::distance(registers.begin(), reg));
+}
+
 std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::vector<std::string>>> assemblyL2)
 {
-	// assemblyL2[][0]‚Í–½—ßAassemblyL2[][1]‚ÍÀs‘O‚ÌƒŒƒWƒXƒ^AassemblyL2[][2]‚ÍÀsŒã‚ÌƒŒƒWƒXƒ^
-	// Œµ–§‚É‚ÍÀs‘O‚ÌƒŒƒWƒXƒ^‚Í–½—ß‚ÌÀs€”õ‘O‚ÌƒŒƒWƒXƒ^AÀsŒã‚ÌƒŒƒWƒXƒ^‚Í–½—ß‚ÌÀs€”õ‚Æ‚µ‚Äƒƒ‚ƒŠƒAƒNƒZƒX‚ğs‚Á‚½Œã‚ÌƒŒƒWƒXƒ^
+	// assemblyL2[][0]ã¯å‘½ä»¤ã€assemblyL2[][1]ã¯å®Ÿè¡Œå‰ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã€assemblyL2[][2]ã¯å®Ÿè¡Œå¾Œã®ãƒ¬ã‚¸ã‚¹ã‚¿
+	// å³å¯†ã«ã¯å®Ÿè¡Œå‰ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã¯å‘½ä»¤ã®å®Ÿè¡Œæº–å‚™å‰ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã€å®Ÿè¡Œå¾Œã®ãƒ¬ã‚¸ã‚¹ã‚¿ã¯å‘½ä»¤ã®å®Ÿè¡Œæº–å‚™ã¨ã—ã¦ãƒ¡ãƒ¢ãƒªã‚¢ã‚¯ã‚»ã‚¹ã‚’è¡Œã£ãŸå¾Œã®ãƒ¬ã‚¸ã‚¹ã‚¿
 
-	// •ÏŠ·Œã‚ÌassemblyL1‚ğ“ü‚ê‚é
+	// å¤‰æ›å¾Œã®assemblyL1ã‚’å…¥ã‚Œã‚‹
 	std::vector<std::vector<std::string>> complete_assemblyL1 = {};
 
-	// •Ï””Ô†-1‚Íƒ[ƒƒŒƒWƒXƒ^‚ğˆÓ–¡‚·‚é‚Ì‚Å‘S‚Ä‚ÌƒŒƒWƒXƒ^‚Ì”z—ñ‚Ìæ“ª‚É-1‚ğ’Ç‰Á‚·‚é
+	// å¤‰æ•°ç•ªå·-1ã¯ã‚¼ãƒ­ãƒ¬ã‚¸ã‚¹ã‚¿ã‚’æ„å‘³ã™ã‚‹ã®ã§å…¨ã¦ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã®é…åˆ—ã®å…ˆé ­ã«-1ã‚’è¿½åŠ ã™ã‚‹
 	for (int i = 0; i < assemblyL2.size(); i++)
 	{
+		if (assemblyL2[i].size() < 3 || assemblyL2[i][1].size() != 14 || assemblyL2[i][2].size() != 14)
+		{
+			throw std::invalid_argument("ãƒ¬ã‚¸ã‚¹ã‚¿ã®å‰²ã‚Šå½“ã¦æƒ…å ±ãŒç„¡åŠ¹ã§ã™ã€‚");
+		}
+		check_instruction_size(assemblyL2[i][0]);
 		assemblyL2[i][1].insert(assemblyL2[i][1].begin(), "-1");
 		assemblyL2[i][2].insert(assemblyL2[i][2].begin(), "-1");
 	}
 
-	// •Ï””Ô†‚ª•Ï‰»‚µ‚½ê‡‚Í•Ï””Ô†‚ğƒƒ‚ƒŠƒAƒhƒŒƒX‚Æ‚µ‚Äƒƒ‚ƒŠ‚ÉƒAƒNƒZƒX‚µ‚ÄƒŒƒWƒXƒ^‚Ì’†g‚ğ‘‚«Š·‚¦‚é
+	// å¤‰æ•°ç•ªå·ãŒå¤‰åŒ–ã—ãŸå ´åˆã¯å¤‰æ•°ç•ªå·ã‚’ãƒ¡ãƒ¢ãƒªã‚¢ãƒ‰ãƒ¬ã‚¹ã¨ã—ã¦ãƒ¡ãƒ¢ãƒªã«ã‚¢ã‚¯ã‚»ã‚¹ã—ã¦ãƒ¬ã‚¸ã‚¹ã‚¿ã®ä¸­èº«ã‚’æ›¸ãæ›ãˆã‚‹
 	
 	for (int i = 0; i < assemblyL2.size(); i++)
 	{
-		// label‚ÉƒWƒƒƒ“ƒv‚µ‚½Œãƒƒ‚ƒŠ“Ç‚İo‚µ‚ªs‚í‚ê‚é‚æ‚¤‚É‚·‚é‚½‚ß‚Éƒ‰ƒxƒ‹‚¾‚¯‚±‚±‚Å’Ç‰Á‚·‚é
+		// labelã«ã‚¸ãƒ£ãƒ³ãƒ—ã—ãŸå¾Œãƒ¡ãƒ¢ãƒªèª­ã¿å‡ºã—ãŒè¡Œã‚ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹ãŸã‚ã«ãƒ©ãƒ™ãƒ«ã ã‘ã“ã“ã§è¿½åŠ ã™ã‚‹
 		if ("label" == assemblyL2[i][0][0])
 		{
 			complete_assemblyL1.push_back(assemblyL2[i][0]);
@@ -47,6 +63,13 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 					complete_assemblyL1.push_back({ "imm", "15", assemblyL2[i][1][j] });
 					complete_assemblyL1.push_back({ "mem_store", "15", std::to_string(j) });
 				}
+			}
+		}
+		// åˆ¥ã®ãƒ¬ã‚¸ã‚¹ã‚¿ã«å€¤ã‚’å†èª­ã¿è¾¼ã¿ã™ã‚‹å‰ã«ã€é€€é¿ã™ã‚‹å€¤ã‚’ã™ã¹ã¦ä¿å­˜ã™ã‚‹
+		for (std::size_t j = 0; j < assemblyL2[i][2].size(); j++)
+		{
+			if (assemblyL2[i][1][j] != assemblyL2[i][2][j])
+			{
 				if ("" != assemblyL2[i][2][j])
 				{
 					complete_assemblyL1.push_back({ "imm", "15", assemblyL2[i][2][j] });
@@ -55,161 +78,161 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 			}
 		}
 
-		// –½—ß‚Ì•Ï”‚ğƒŒƒWƒXƒ^‚ÌƒAƒhƒŒƒX‚É•ÏŠ·‚µ‚È‚ª‚çcomplete_assemblyL1‚É’Ç‰Á‚µ‚Ä‚¢‚­
+		// å‘½ä»¤ã®å¤‰æ•°ã‚’ãƒ¬ã‚¸ã‚¹ã‚¿ã®ã‚¢ãƒ‰ãƒ¬ã‚¹ã«å¤‰æ›ã—ãªãŒã‚‰complete_assemblyL1ã«è¿½åŠ ã—ã¦ã„ã
 
 		if ("add" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"add",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("sub" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"sub",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("mul" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"mul",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("div" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"div",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("mod" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"mod",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 			});
 		}
 		else if ("nand" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
-			auto ope2 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][3]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
+			auto ope2 = register_number(assemblyL2[i][2], assemblyL2[i][0][3]);
 			complete_assemblyL1.push_back({
 				"nand",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope2)),
+				ope0,
+				ope1,
+				ope2,
 				});
 		}
 		else if ("inc" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"inc",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
+				ope0,
+				ope1,
 			});
 		}
 		else if ("dec" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
-			auto ope1 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
+			auto ope1 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"dec",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope1)),
+				ope0,
+				ope1,
 			});
 		}
 		else if ("imm" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"imm",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("mem_load" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"mem_load",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("mem_store" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"mem_store",
 				assemblyL2[i][0][1],
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 			});
 		}
 		else if ("sto_load" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"sto_load",
 				assemblyL2[i][0][1],
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 			});
 		}
 		else if ("sto_store" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"sto_store",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("input" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][1]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][1]);
 			complete_assemblyL1.push_back({
 				"input",
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 				assemblyL2[i][0][2],
 			});
 		}
 		else if ("output" == assemblyL2[i][0][0])
 		{
-			auto ope0 = std::find(assemblyL2[i][2].begin(), assemblyL2[i][2].end(), assemblyL2[i][0][2]);
+			auto ope0 = register_number(assemblyL2[i][2], assemblyL2[i][0][2]);
 			complete_assemblyL1.push_back({
 				"output",
 				assemblyL2[i][0][1],
-				std::to_string(std::distance(assemblyL2[i][2].begin(), ope0)),
+				ope0,
 			});
 		}
 		else if ("dummy" == assemblyL2[i][0][0])
@@ -222,19 +245,19 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 		}
 	}
 
-	/*	ƒWƒƒƒ“ƒvŒn‚Ì–½—ß‚Ìê‡‚Í
-		ƒWƒƒƒ“ƒvƒAƒhƒŒƒX—p‘¦’l–½—ß(‚±‚±‚Å’Ç‰Á)
-		ğŒ—p‰‰Z–½—ß
-		ƒWƒƒƒ“ƒv–½—ß
-		‚Ì‡”Ô‚É‚È‚é‚æ‚¤‚É‚µ‚ÄA“r’†‚ÅƒŒƒWƒXƒ^ŠÇ—‚Ìƒƒ‚ƒŠƒAƒNƒZƒX‚È‚Ç‚ª”­¶‚µ‚È‚¢‚æ‚¤‚É‚·‚é*/
+	/*	ã‚¸ãƒ£ãƒ³ãƒ—ç³»ã®å‘½ä»¤ã®å ´åˆã¯
+		ã‚¸ãƒ£ãƒ³ãƒ—ã‚¢ãƒ‰ãƒ¬ã‚¹ç”¨å³å€¤å‘½ä»¤(ã“ã“ã§è¿½åŠ )
+		æ¡ä»¶ç”¨æ¼”ç®—å‘½ä»¤
+		ã‚¸ãƒ£ãƒ³ãƒ—å‘½ä»¤
+		ã®é †ç•ªã«ãªã‚‹ã‚ˆã†ã«ã—ã¦ã€é€”ä¸­ã§ãƒ¬ã‚¸ã‚¹ã‚¿ç®¡ç†ã®ãƒ¡ãƒ¢ãƒªã‚¢ã‚¯ã‚»ã‚¹ãªã©ãŒç™ºç”Ÿã—ãªã„ã‚ˆã†ã«ã™ã‚‹*/
 
 	for (int i = 0; i < complete_assemblyL1.size(); i++)
 	{
 		if ("if" == complete_assemblyL1[i][0])
 		{
-			// ğŒ—p‰‰Z–½—ß‚ğ“ü‚ê‚é
+			// æ¡ä»¶ç”¨æ¼”ç®—å‘½ä»¤ã‚’å…¥ã‚Œã‚‹
 			std::vector<std::string> calculation_inst = {};
-			// ğŒ—p‰‰Z–½—ß‚ğ’T‚µ‚És‚­
+			// æ¡ä»¶ç”¨æ¼”ç®—å‘½ä»¤ã‚’æ¢ã—ã«è¡Œã
 			for (int j = i - 1; j >= 0; j -= 2)
 			{
 				if ("mem_store" == complete_assemblyL1[j][0])
@@ -248,24 +271,28 @@ std::vector<std::vector<std::string>> assemblerL2(std::vector<std::vector<std::v
 					break;
 				}
 			}
-			// ğŒ—p‰‰Z–½—ß‚ğƒWƒƒƒ“ƒv–½—ß‚Ì1‚Â‘O‚É”z’u‚µ‚È‚¨‚·
+			if (calculation_inst.empty() || "sub" != calculation_inst[0])
+			{
+				throw std::runtime_error("åˆ†å²å‘½ä»¤ã®å‰ã«æ¯”è¼ƒå‘½ä»¤ãŒã‚ã‚Šã¾ã›ã‚“ã€‚");
+			}
+			// æ¡ä»¶ç”¨æ¼”ç®—å‘½ä»¤ã‚’ã‚¸ãƒ£ãƒ³ãƒ—å‘½ä»¤ã®1ã¤å‰ã«é…ç½®ã—ãªãŠã™
 			complete_assemblyL1.insert(complete_assemblyL1.begin() + i - 1, calculation_inst);
-			// ƒWƒƒƒ“ƒvƒAƒhƒŒƒX—p‘¦’l–½—ß‚ğğŒ—p‰‰Z–½—ß‚Ì1‚Â‘O‚É’Ç‰Á‚·‚é
+			// ã‚¸ãƒ£ãƒ³ãƒ—ã‚¢ãƒ‰ãƒ¬ã‚¹ç”¨å³å€¤å‘½ä»¤ã‚’æ¡ä»¶ç”¨æ¼”ç®—å‘½ä»¤ã®1ã¤å‰ã«è¿½åŠ ã™ã‚‹
 			complete_assemblyL1.insert(complete_assemblyL1.begin() + i - 1, {"imm", "15", "0"});
-			// –½—ß‚ğ’Ç‰Á‚µ‚½•ªi‚ğ’²®‚·‚é
+			// å‘½ä»¤ã‚’è¿½åŠ ã—ãŸåˆ†iã‚’èª¿æ•´ã™ã‚‹
 			i += 1;
 		}
 		else if ("jump" == complete_assemblyL1[i][0])
 		{
-			// ƒWƒƒƒ“ƒvƒAƒhƒŒƒX—p‘¦’l–½—ß‚ğjump‚Ì1‚Â‘O‚É’Ç‰Á‚·‚é
+			// ã‚¸ãƒ£ãƒ³ãƒ—ã‚¢ãƒ‰ãƒ¬ã‚¹ç”¨å³å€¤å‘½ä»¤ã‚’jumpã®1ã¤å‰ã«è¿½åŠ ã™ã‚‹
 			complete_assemblyL1.insert(complete_assemblyL1.begin() + i, { "imm", "15", "0" });
-			// –½—ß‚ğ’Ç‰Á‚µ‚½•ªi‚ğ’²®‚·‚é
+			// å‘½ä»¤ã‚’è¿½åŠ ã—ãŸåˆ†iã‚’èª¿æ•´ã™ã‚‹
 			i += 1;
 		}
 	}
 
 
-	std::cout << "‚±‚±‚©‚çcomplete_assemblyL1‚Ì’†g\n";
+	std::cout << "ã“ã“ã‹ã‚‰complete_assemblyL1ã®ä¸­èº«\n";
 	for (int i = 0; i < complete_assemblyL1.size(); i++)
 	{
 		for (int j = 0; j < complete_assemblyL1[i].size(); j++)

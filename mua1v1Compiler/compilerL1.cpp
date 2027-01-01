@@ -1,8 +1,8 @@
-// muaL1‚ğƒAƒZƒ“ƒuƒŠL3‚É•ÏŠ·‚·‚écppƒtƒ@ƒCƒ‹‚Å‚·
-// •Ï”–¼‚Æ•Ï””Ô†‚ÌŠÇ—‚È‚Ç‚às‚¢A‚‹‰Œ¾Œê‚Ì”ç‚ğ”‚ª‚µ‚Ä“à•”ƒAƒZƒ“ƒuƒŠ‚É•ÏŠ·‚µ‚Ü‚·
-// ƒGƒ‰[ƒƒbƒZ[ƒW‚ào—Í‚µ‚Ü‚·
-// o—Í‚Í‚»‚Ì‚Ü‚ÜassemblerL3.cpp‚É‘—‚ê‚é‚æ‚¤‚ÈŒ`‚É‚È‚Á‚Ä‚¢‚Ü‚·
-// •Ï””Ô†-1‚Íƒ[ƒƒŒƒWƒXƒ^A0‚Í‘¦’lA‚Ü‚½‚ÍƒAƒEƒgƒvƒbƒg—pˆê•Ï”A1‚Í‘¦’lBA2‚Æ3‚Í‰‰Z—pˆê•Ï”‚Æ‚µ‚Äg—p‚³‚ê‚Ü‚·
+// muaL1ã‚’ã‚¢ã‚»ãƒ³ãƒ–ãƒªL3ã«å¤‰æ›ã™ã‚‹cppãƒ•ã‚¡ã‚¤ãƒ«ã§ã™
+// å¤‰æ•°åã¨å¤‰æ•°ç•ªå·ã®ç®¡ç†ãªã©ã‚‚è¡Œã„ã€é«˜ç´šè¨€èªã®çš®ã‚’å‰¥ãŒã—ã¦å†…éƒ¨ã‚¢ã‚»ãƒ³ãƒ–ãƒªã«å¤‰æ›ã—ã¾ã™
+// ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚‚å‡ºåŠ›ã—ã¾ã™
+// å‡ºåŠ›ã¯ãã®ã¾ã¾assemblerL3.cppã«é€ã‚Œã‚‹ã‚ˆã†ãªå½¢ã«ãªã£ã¦ã„ã¾ã™
+// å¤‰æ•°ç•ªå·-1ã¯ã‚¼ãƒ­ãƒ¬ã‚¸ã‚¹ã‚¿ã€0ã¯å³å€¤Aã¾ãŸã¯ã‚¢ã‚¦ãƒˆãƒ—ãƒƒãƒˆç”¨ä¸€æ™‚å¤‰æ•°ã€1ã¯å³å€¤Bã€2ã¨3ã¯æ¼”ç®—ç”¨ä¸€æ™‚å¤‰æ•°ã¨ã—ã¦ä½¿ç”¨ã•ã‚Œã¾ã™
 
 #include <string>
 #include <vector>
@@ -13,44 +13,44 @@
 
 struct reference_table
 {
-	// ƒR[ƒhã‚Ì–¼‘O
+	// ã‚³ãƒ¼ãƒ‰ä¸Šã®åå‰
 	std::string code_name = "";
-	// •ÏŠ·Œã‚ÌŠÇ—”Ô†
+	// å¤‰æ›å¾Œã®ç®¡ç†ç•ªå·
 	int after_number = 0;
 };
 
 std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_ed_code, std::string& error_mes)
 {
-	// ‰‰Z—p‹L†
+	// æ¼”ç®—ç”¨è¨˜å·
 	const std::vector<std::string> math_symbol = { "+", "-", "*", "/", "%", "or", "nor", "xor", "xnor", "and", "nand" };
 
-	// ”äŠr—p‹L†
+	// æ¯”è¼ƒç”¨è¨˜å·
 	const std::vector<std::string> comparison_symbol = { "==", "!=", ">", ">=", "<", "<=" };
 
-	// •Ï”‚Ég—p‚Å‚«‚È‚¢’PŒê
+	// å¤‰æ•°ã«ä½¿ç”¨ã§ããªã„å˜èª
 	const std::vector<std::string> not_var_name = { "if", "jump", "label", "input", "output", "="};
 
-	// •ÏŠ·Œã‚Ìcomplete_assemblyL3‚ğ“ü‚ê‚é
+	// å¤‰æ›å¾Œã®complete_assemblyL3ã‚’å…¥ã‚Œã‚‹
 	std::vector<std::vector<std::string>> complete_assemblyL3 = {};
 
-	// •ÏŠ·’†‚Ì1–½—ßassemblyL3‚Ìƒƒ‚
+	// å¤‰æ›ä¸­ã®1å‘½ä»¤assemblyL3ã®ãƒ¡ãƒ¢
 	std::vector<std::string> one_assemblyL3 = {};
 
-	// •Ï”‚Ì‘Î‰•\
+	// å¤‰æ•°ã®å¯¾å¿œè¡¨
 	std::vector<reference_table> variable_list = {};
 
-	// ƒ‰ƒxƒ‹‚Ì‘Î‰•\
+	// ãƒ©ãƒ™ãƒ«ã®å¯¾å¿œè¡¨
 	std::vector<reference_table> label_list = {};
 
-	// •Ï”‚ğ’Ç‰Á‚·‚é‚Ég‚¤•Ï””Ô†
+	// å¤‰æ•°ã‚’è¿½åŠ ã™ã‚‹æ™‚ã«ä½¿ã†å¤‰æ•°ç•ªå·
 	int var_number = 4;
 
-	// ³‚µ‚¢ƒg[ƒNƒ“‚ª•À‚ñ‚Å‚é‚©’²‚×‚é‚Æ‚«‚Ég‚¤
+	// æ­£ã—ã„ãƒˆãƒ¼ã‚¯ãƒ³ãŒä¸¦ã‚“ã§ã‚‹ã‹èª¿ã¹ã‚‹ã¨ãã«ä½¿ã†
 	bool abnormal = false;
 
-	// ƒ‰ƒxƒ‹‚Ì‘Î‰•\‚ğæ‚Éì‚é
+	// ãƒ©ãƒ™ãƒ«ã®å¯¾å¿œè¡¨ã‚’å…ˆã«ä½œã‚‹
 
-	// ƒ‰ƒxƒ‹”Ô†
+	// ãƒ©ãƒ™ãƒ«ç•ªå·
 	int label_num = 0;
 
 	for (int i = 0; i < lexer_ed_code.size(); i += 2)
@@ -60,12 +60,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			if (i + 2 < lexer_ed_code.size())
 			{
 				i += 2;
-				// •Ï”–¼“¯—l‚Éƒ‰ƒxƒ‹–¼‚Ég—p‚Å‚«‚È‚¢’PŒê‚È‚çƒGƒ‰[
+				// å¤‰æ•°ååŒæ§˜ã«ãƒ©ãƒ™ãƒ«åã«ä½¿ç”¨ã§ããªã„å˜èªãªã‚‰ã‚¨ãƒ©ãƒ¼
 				for (int j = 0; j < math_symbol.size(); j++)
 				{
 					if (lexer_ed_code[i] == math_symbol[j])
 					{
-						error_mes = lexer_ed_code[i] + " ‚Íƒ‰ƒxƒ‹–¼‚Æ‚µ‚Äg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = lexer_ed_code[i] + " ã¯ãƒ©ãƒ™ãƒ«åã¨ã—ã¦ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
@@ -73,7 +73,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				{
 					if (lexer_ed_code[i] == comparison_symbol[j])
 					{
-						error_mes = lexer_ed_code[i] + " ‚Íƒ‰ƒxƒ‹–¼‚Æ‚µ‚Äg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = lexer_ed_code[i] + " ã¯ãƒ©ãƒ™ãƒ«åã¨ã—ã¦ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
@@ -81,20 +81,20 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				{
 					if (lexer_ed_code[i] == not_var_name[j])
 					{
-						error_mes = lexer_ed_code[i] + " ‚Íƒ‰ƒxƒ‹–¼‚Æ‚µ‚Äg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = lexer_ed_code[i] + " ã¯ãƒ©ãƒ™ãƒ«åã¨ã—ã¦ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
-				if (string_to_int_check(lexer_ed_code[i]))
+				if (lexer_ed_code[i].find_first_not_of("0123456789") == std::string::npos)
 				{
-					error_mes = lexer_ed_code[i] + " ‚Íƒ‰ƒxƒ‹–¼‚Æ‚µ‚Äg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = lexer_ed_code[i] + " ã¯ãƒ©ãƒ™ãƒ«åã¨ã—ã¦ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				for (int j = 0; j < label_list.size(); j++)
 				{
 					if (label_list[j].code_name == lexer_ed_code[i])
 					{
-						error_mes = lexer_ed_code[i] + " ‚Íƒ‰ƒxƒ‹–¼‚Æ‚µ‚ÄŠù‚Ég—p‚³‚ê‚Ä‚¢‚Ü‚·BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = lexer_ed_code[i] + " ã¯ãƒ©ãƒ™ãƒ«åã¨ã—ã¦æ—¢ã«ä½¿ç”¨ã•ã‚Œã¦ã„ã¾ã™ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
@@ -103,13 +103,13 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			else
 			{
-				error_mes = "ƒ‰ƒxƒ‹–¼‚ª‹Lq‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = "ãƒ©ãƒ™ãƒ«åãŒè¨˜è¿°ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
 		}
 	}
 
-	// ƒg[ƒNƒ“‚Ì‰ò‚ğƒAƒZƒ“ƒuƒŠL3‚É•ÏŠ·‚·‚é
+	// ãƒˆãƒ¼ã‚¯ãƒ³ã®å¡Šã‚’ã‚¢ã‚»ãƒ³ãƒ–ãƒªL3ã«å¤‰æ›ã™ã‚‹
 
 	for (int i = 0; i < lexer_ed_code.size(); i += 2)
 	{
@@ -117,17 +117,17 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 
 		one_assemblyL3 = {};
 
-		// ”š‚ªæ“ª‚É—ˆ‚Ä‚¢‚éê‡‚Í‚¨‚©‚µ‚¢‚Ì‚ÅƒGƒ‰[
+		// æ•°å­—ãŒå…ˆé ­ã«æ¥ã¦ã„ã‚‹å ´åˆã¯ãŠã‹ã—ã„ã®ã§ã‚¨ãƒ©ãƒ¼
 
-		if (string_to_int_check(lexer_ed_code[i]))
+		if (lexer_ed_code[i].find_first_not_of("0123456789") == std::string::npos)
 		{
-			error_mes = "•Ï”–¼‚É”š‚Ì‚İ‚Íg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+			error_mes = "å¤‰æ•°åã«æ•°å­—ã®ã¿ã¯ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 			return {};
 		}
 
-		// •Ï”–¼‚É–â‘è‚ª–³‚¯‚ê‚Î•Ï”‚ğV‹K‚É“o˜^‚·‚é
+		// å¤‰æ•°åã«å•é¡ŒãŒç„¡ã‘ã‚Œã°å¤‰æ•°ã‚’æ–°è¦ã«ç™»éŒ²ã™ã‚‹
 
-		// •Ï”–¼‚Æ‚µ‚Ä“o˜^‚·‚é
+		// å¤‰æ•°åã¨ã—ã¦ç™»éŒ²ã™ã‚‹
 		bool add_var = true;
 		for (int j = 0; j < variable_list.size(); j++)
 		{
@@ -165,26 +165,26 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 		{
 			variable_list.push_back({ lexer_ed_code[i], var_number });
 			var_number += 1;
-			// •Ï”‚Ì”‚ªƒƒ‚ƒŠ—e—Ê‚ğ’´‚¦‚½‚çƒGƒ‰[‚Æ‚·‚é
-			// (¡Œã‚Ìƒo[ƒWƒ‡ƒ“‚ÅƒXƒgƒŒ[ƒW‚ªg—p‚Å‚«‚é‚æ‚¤‚É‚È‚ê‚Î‰ü‘P‚³‚ê‚é‰Â”\«‚ ‚è)
+			// å¤‰æ•°ã®æ•°ãŒãƒ¡ãƒ¢ãƒªå®¹é‡ã‚’è¶…ãˆãŸã‚‰ã‚¨ãƒ©ãƒ¼ã¨ã™ã‚‹
+			// (ä»Šå¾Œã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸ãŒä½¿ç”¨ã§ãã‚‹ã‚ˆã†ã«ãªã‚Œã°æ”¹å–„ã•ã‚Œã‚‹å¯èƒ½æ€§ã‚ã‚Š)
 			if (255 < var_number)
 			{
-				error_mes = "•Ï”‚Ì”‚ªƒƒ‚ƒŠ—e—Ê‚ğ’´‚¦‚Ä‚¢‚Ü‚·B•Ï”‚ğíŒ¸‚µ‚Ä‚­‚¾‚³‚¢B";
+				error_mes = "å¤‰æ•°ã®æ•°ãŒãƒ¡ãƒ¢ãƒªå®¹é‡ã‚’è¶…ãˆã¦ã„ã¾ã™ã€‚å¤‰æ•°ã‚’å‰Šæ¸›ã—ã¦ãã ã•ã„ã€‚";
 				return {};
 			}
 		}
 
-		// •Ï”‚É‰½‚©‚ğ“ü‚ê‚éê‡
+		// å¤‰æ•°ã«ä½•ã‹ã‚’å…¥ã‚Œã‚‹å ´åˆ
 
-		for (int j = 0; j < variable_list.size(); j++)
+		for (std::size_t j = 0; "output" == lexer_ed_code[i] || j < variable_list.size(); j++)
 		{
-			if (lexer_ed_code[i] == variable_list[j].code_name || "output" == lexer_ed_code[i])
+			if ("output" == lexer_ed_code[i] || lexer_ed_code[i] == variable_list[j].code_name)
 			{
-				// •Û‘¶æ‚ªƒAƒEƒgƒvƒbƒgƒ|[ƒg
+				// ä¿å­˜å…ˆãŒã‚¢ã‚¦ãƒˆãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆ
 				bool output_port = false;
-				// ƒAƒEƒgƒvƒbƒgƒ|[ƒg”Ô†
+				// ã‚¢ã‚¦ãƒˆãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·
 				std::string output_port_num = "";
-				if (lexer_ed_code[i] == variable_list[j].code_name)
+				if ("output" != lexer_ed_code[i])
 				{
 					one_assemblyL3.push_back(std::to_string(variable_list[j].after_number));
 				}
@@ -196,23 +196,23 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					}
 					else
 					{
-						error_mes = "ƒAƒEƒgƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "ã‚¢ã‚¦ãƒˆãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					if (string_to_int_check(lexer_ed_code[i]))
 					{
-						if (0 > string_to_int_check(lexer_ed_code[i]) || 15 < string_to_int_check(lexer_ed_code[i]))
+						if (0 > std::stoi(lexer_ed_code[i]) || 15 < std::stoi(lexer_ed_code[i]))
 						{
-							error_mes = "ƒAƒEƒgƒvƒbƒgƒ|[ƒg”Ô†‚Í0‚©‚ç15‚Ü‚Å‚Å‚·BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+							error_mes = "ã‚¢ã‚¦ãƒˆãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ã¯0ã‹ã‚‰15ã¾ã§ã§ã™ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 							return {};
 						}
 						one_assemblyL3.push_back("0");
-						output_port_num = lexer_ed_code[i];
+						output_port_num = std::to_string(std::stoi(lexer_ed_code[i]));
 						output_port = true;
 					}
 					else
 					{
-						error_mes = "ƒAƒEƒgƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "ã‚¢ã‚¦ãƒˆãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
@@ -222,12 +222,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				}
 				else
 				{
-					error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñB = ‚ğg‚Á‚Ä•Ï”‚É“ü‚ê‚é’l‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚ = ã‚’ä½¿ã£ã¦å¤‰æ•°ã«å…¥ã‚Œã‚‹å€¤ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if ("=" != lexer_ed_code[i])
 				{
-					error_mes = "•Ï”–¼‚ÌŸ‚É = ‚ª‚ ‚è‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "å¤‰æ•°åã®æ¬¡ã« = ãŒã‚ã‚Šã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if (i + 2 < lexer_ed_code.size())
@@ -236,10 +236,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				}
 				else
 				{
-					error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñB1‚Â–Ú‚Ì‰‰Z‘ÎÛ‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚1ã¤ç›®ã®æ¼”ç®—å¯¾è±¡ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
-				abnormal = true;	// =‚ÌŸ‚É•Ï”‚©³í‚È”ÍˆÍ‚Ì”’l‚ª‚ ‚é‚©’²‚×‚é
+				abnormal = true;	// =ã®æ¬¡ã«å¤‰æ•°ã‹æ­£å¸¸ãªç¯„å›²ã®æ•°å€¤ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹
 				for (int k = 0; k < variable_list.size(); k++)
 				{
 					if (lexer_ed_code[i] == variable_list[k].code_name)
@@ -253,12 +253,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				{
 					if (0 > std::stoi(lexer_ed_code[i]))
 					{
-						error_mes = "”’l‚ª0‚æ‚è¬‚³‚¢‚Å‚·B‚±‚Ìƒo[ƒWƒ‡ƒ“‚Í•‰‚Ì”‚ğg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "æ•°å€¤ãŒ0ã‚ˆã‚Šå°ã•ã„ã§ã™ã€‚ã“ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã¯è² ã®æ•°ã‚’ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					if (255 < std::stoi(lexer_ed_code[i]))
 					{
-						error_mes = "”’l‚ª255‚æ‚è‘å‚«‚¢‚Å‚·B0‚©‚ç255‚Ì”ÍˆÍ“à‚É‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "æ•°å€¤ãŒ255ã‚ˆã‚Šå¤§ãã„ã§ã™ã€‚0ã‹ã‚‰255ã®ç¯„å›²å†…ã«ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					complete_assemblyL3.push_back({ "imm", "0", lexer_ed_code[i]});
@@ -273,29 +273,29 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					}
 					else
 					{
-						error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					if (string_to_int_check(lexer_ed_code[i]))
 					{
-						if (0 > string_to_int_check(lexer_ed_code[i]) || 15 < string_to_int_check(lexer_ed_code[i]))
+						if (0 > std::stoi(lexer_ed_code[i]) || 15 < std::stoi(lexer_ed_code[i]))
 						{
-							error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚Í0‚©‚ç15‚Ü‚Å‚Å‚·BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+							error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ã¯0ã‹ã‚‰15ã¾ã§ã§ã™ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 							return {};
 						}
-						complete_assemblyL3.push_back({ "input", "0", lexer_ed_code[i]});
+						complete_assemblyL3.push_back({ "input", "0", std::to_string(std::stoi(lexer_ed_code[i]))});
 						one_assemblyL3.push_back("0");
 						abnormal = false;
 					}
 					else
 					{
-						error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
 				if (abnormal)
 				{
-					error_mes = "•Ï”–¼‚ª–³Œø‚Å‚·B•Ï”‚ğ‰Šú‰»‚µ‚Ä‚©‚çg—p‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "å¤‰æ•°åãŒç„¡åŠ¹ã§ã™ã€‚å¤‰æ•°ã‚’åˆæœŸåŒ–ã—ã¦ã‹ã‚‰ä½¿ç”¨ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if (i + 2 < lexer_ed_code.size())
@@ -318,7 +318,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					}
 					break;
 				}
-				abnormal = true;	// •Ï” = •Ï”or”’l ‚ÌŒã‚É³‚µ‚¢‰‰Z‹L†‚ª‚ ‚é‚©’²‚×‚é@‚È‚¯‚ê‚ÎŸ‚Ì–½—ß‚Æ‚µ‚Äˆ—‚·‚é
+				abnormal = true;	// å¤‰æ•° = å¤‰æ•°oræ•°å€¤ ã®å¾Œã«æ­£ã—ã„æ¼”ç®—è¨˜å·ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹ã€€ãªã‘ã‚Œã°æ¬¡ã®å‘½ä»¤ã¨ã—ã¦å‡¦ç†ã™ã‚‹
 				for (int k = 0; k < math_symbol.size(); k++)
 				{
 					if (math_symbol[k] == lexer_ed_code[i])
@@ -328,7 +328,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				}
 				if (abnormal)
 				{
-					// ‰‰Z‹L†‚ª‚È‚©‚Á‚½‚½‚ß‚±‚±‚Ü‚Å‚Å1‚Â‚Ì–½—ß‚Æ‚µ‚Äˆ—‚·‚é
+					// æ¼”ç®—è¨˜å·ãŒãªã‹ã£ãŸãŸã‚ã“ã“ã¾ã§ã§1ã¤ã®å‘½ä»¤ã¨ã—ã¦å‡¦ç†ã™ã‚‹
 					complete_assemblyL3.push_back({ "add", one_assemblyL3[0], one_assemblyL3[1], "-1" });
 					if (output_port)
 					{
@@ -337,16 +337,17 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					i -= 2;
 					break;
 				}
+				const std::string& operation = lexer_ed_code[i];
 				if (i + 2 < lexer_ed_code.size())
 				{
 					i += 2;
 				}
 				else
 				{
-					error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñB2‚Â–Ú‚Ì‰‰Z‘ÎÛ‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚2ã¤ç›®ã®æ¼”ç®—å¯¾è±¡ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
-				abnormal = true;	// ‰‰Z‹L†‚ÌŸ‚É•Ï”‚©³í‚È”ÍˆÍ‚Ì”’l‚ª‚ ‚é‚©’²‚×‚é
+				abnormal = true;	// æ¼”ç®—è¨˜å·ã®æ¬¡ã«å¤‰æ•°ã‹æ­£å¸¸ãªç¯„å›²ã®æ•°å€¤ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹
 				for (int k = 0; k < variable_list.size(); k++)
 				{
 					if (lexer_ed_code[i] == variable_list[k].code_name)
@@ -360,12 +361,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				{
 					if (0 > std::stoi(lexer_ed_code[i]))
 					{
-						error_mes = "”’l‚ª0‚æ‚è¬‚³‚¢‚Å‚·B‚±‚Ìƒo[ƒWƒ‡ƒ“‚Í•‰‚Ì”‚ğg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "æ•°å€¤ãŒ0ã‚ˆã‚Šå°ã•ã„ã§ã™ã€‚ã“ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã¯è² ã®æ•°ã‚’ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					if (255 < std::stoi(lexer_ed_code[i]))
 					{
-						error_mes = "”’l‚ª255‚æ‚è‘å‚«‚¢‚Å‚·B0‚©‚ç255‚Ì”ÍˆÍ“à‚É‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "æ•°å€¤ãŒ255ã‚ˆã‚Šå¤§ãã„ã§ã™ã€‚0ã‹ã‚‰255ã®ç¯„å›²å†…ã«ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					complete_assemblyL3.push_back({ "imm", "1", lexer_ed_code[i] });
@@ -380,72 +381,72 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					}
 					else
 					{
-						error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 					if (string_to_int_check(lexer_ed_code[i]))
 					{
-						if (0 > string_to_int_check(lexer_ed_code[i]) || 15 < string_to_int_check(lexer_ed_code[i]))
+						if (0 > std::stoi(lexer_ed_code[i]) || 15 < std::stoi(lexer_ed_code[i]))
 						{
-							error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚Í0‚©‚ç15‚Ü‚Å‚Å‚·BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+							error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ã¯0ã‹ã‚‰15ã¾ã§ã§ã™ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 							return {};
 						}
-						complete_assemblyL3.push_back({ "input", "1", lexer_ed_code[i] });
+						complete_assemblyL3.push_back({ "input", "1", std::to_string(std::stoi(lexer_ed_code[i])) });
 						one_assemblyL3.push_back("1");
 						abnormal = false;
 					}
 					else
 					{
-						error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+						error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 						return {};
 					}
 				}
 				if (abnormal)
 				{
-					error_mes = "•Ï”–¼‚ª–³Œø‚Å‚·B•Ï”‚ğ‰Šú‰»‚µ‚Ä‚©‚çg—p‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "å¤‰æ•°åãŒç„¡åŠ¹ã§ã™ã€‚å¤‰æ•°ã‚’åˆæœŸåŒ–ã—ã¦ã‹ã‚‰ä½¿ç”¨ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
-				if ("+" == lexer_ed_code[i - 2])
+				if ("+" == operation)
 				{
 					complete_assemblyL3.push_back({ "add", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("-" == lexer_ed_code[i - 2])
+				else if ("-" == operation)
 				{
 					complete_assemblyL3.push_back({ "sub", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("*" == lexer_ed_code[i - 2])
+				else if ("*" == operation)
 				{
 					complete_assemblyL3.push_back({ "mul", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("/" == lexer_ed_code[i - 2])
+				else if ("/" == operation)
 				{
 					complete_assemblyL3.push_back({ "div", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("%" == lexer_ed_code[i - 2])
+				else if ("%" == operation)
 				{
 					complete_assemblyL3.push_back({ "mod", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
-				else if ("or" == lexer_ed_code[i - 2])
+				else if ("or" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[1] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[2], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3"});
 				}
-				else if ("nor" == lexer_ed_code[i - 2])
+				else if ("nor" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[1] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[2], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3" });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[0], one_assemblyL3[0] });
 				}
-				else if ("xor" == lexer_ed_code[i - 2])
+				else if ("xor" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[1], "2"});
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[2], "2"});
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3" });
 				}
-				else if ("xnor" == lexer_ed_code[i - 2])
+				else if ("xnor" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", "2", one_assemblyL3[1], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", "3", one_assemblyL3[1], "2" });
@@ -453,12 +454,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], "2", "3" });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[0], one_assemblyL3[0] });
 				}
-				else if ("and" == lexer_ed_code[i - 2])
+				else if ("and" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[0], one_assemblyL3[0] });
 				}
-				else if ("nand" == lexer_ed_code[i - 2])
+				else if ("nand" == operation)
 				{
 					complete_assemblyL3.push_back({ "nand", one_assemblyL3[0], one_assemblyL3[1], one_assemblyL3[2] });
 				}
@@ -470,7 +471,13 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 		}
 		
-		// if‚Ìê‡
+		// ifã®å ´åˆ
+
+		if (one_assemblyL3.empty() && "if" != lexer_ed_code[i] && "jump" != lexer_ed_code[i] && "label" != lexer_ed_code[i])
+		{
+			error_mes = "ãƒˆãƒ¼ã‚¯ãƒ³ " + lexer_ed_code[i] + " ã¯ç„¡åŠ¹ã§ã™ã€‚å ´æ‰€ã¯ " + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
+			return {};
+		}
 
 		if ("if" == lexer_ed_code[i])
 		{
@@ -480,10 +487,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			else
 			{
-				error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñBƒWƒƒƒ“ƒvğŒ‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚ã‚¸ãƒ£ãƒ³ãƒ—æ¡ä»¶ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
-			abnormal = true;	// if ‚ÌŒã‚É³‚µ‚¢•Ï”or”’l‚ª‚ ‚é‚©’²‚×‚é@‚È‚¯‚ê‚ÎŸ‚Ì–½—ß‚Æ‚µ‚Äˆ—‚·‚é
+			abnormal = true;	// if ã®å¾Œã«æ­£ã—ã„å¤‰æ•°oræ•°å€¤ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹ã€€ãªã‘ã‚Œã°æ¬¡ã®å‘½ä»¤ã¨ã—ã¦å‡¦ç†ã™ã‚‹
 			for (int k = 0; k < variable_list.size(); k++)
 			{
 				if (lexer_ed_code[i] == variable_list[k].code_name)
@@ -497,12 +504,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			{
 				if (0 > std::stoi(lexer_ed_code[i]))
 				{
-					error_mes = "”’l‚ª0‚æ‚è¬‚³‚¢‚Å‚·B‚±‚Ìƒo[ƒWƒ‡ƒ“‚Í•‰‚Ì”‚ğg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "æ•°å€¤ãŒ0ã‚ˆã‚Šå°ã•ã„ã§ã™ã€‚ã“ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã¯è² ã®æ•°ã‚’ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if (255 < std::stoi(lexer_ed_code[i]))
 				{
-					error_mes = "”’l‚ª255‚æ‚è‘å‚«‚¢‚Å‚·B0‚©‚ç255‚Ì”ÍˆÍ“à‚É‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "æ•°å€¤ãŒ255ã‚ˆã‚Šå¤§ãã„ã§ã™ã€‚0ã‹ã‚‰255ã®ç¯„å›²å†…ã«ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				complete_assemblyL3.push_back({ "imm", "0", lexer_ed_code[i] });
@@ -517,24 +524,29 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				}
 				else
 				{
-					error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if (string_to_int_check(lexer_ed_code[i]))
 				{
-					complete_assemblyL3.push_back({ "input", "0", lexer_ed_code[i] });
+					if (0 > std::stoi(lexer_ed_code[i]) || 15 < std::stoi(lexer_ed_code[i]))
+					{
+						error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ã¯0ã‹ã‚‰15ã¾ã§ã§ã™ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
+						return {};
+					}
+					complete_assemblyL3.push_back({ "input", "0", std::to_string(std::stoi(lexer_ed_code[i])) });
 					one_assemblyL3.push_back("0");
 					abnormal = false;
 				}
 				else
 				{
-					error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 			}
 			if (abnormal)
 			{
-				error_mes = "•Ï”–¼‚ª–³Œø‚Å‚·B•Ï”‚ğ‰Šú‰»‚µ‚Ä‚©‚çg—p‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = "å¤‰æ•°åãŒç„¡åŠ¹ã§ã™ã€‚å¤‰æ•°ã‚’åˆæœŸåŒ–ã—ã¦ã‹ã‚‰ä½¿ç”¨ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
 			if (i + 2 < lexer_ed_code.size())
@@ -543,10 +555,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			else
 			{
-				error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñB1‚Â–Ú‚Ì”äŠr‘ÎÛ‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚1ã¤ç›®ã®æ¯”è¼ƒå¯¾è±¡ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
-			abnormal = true;	// ”äŠr‘ÎÛ1‚ÌŸ‚É³‚µ‚¢”äŠr‹L†‚ª‚ ‚é‚©’²‚×‚é
+			abnormal = true;	// æ¯”è¼ƒå¯¾è±¡1ã®æ¬¡ã«æ­£ã—ã„æ¯”è¼ƒè¨˜å·ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹
 			for (int j = 0; j < comparison_symbol.size(); j++)
 			{
 				if (comparison_symbol[j] == lexer_ed_code[i])
@@ -556,19 +568,20 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			if (abnormal)
 			{
-				error_mes = lexer_ed_code[i] + " ‚Í³‚µ‚¢”äŠr‹L†‚Å‚Í‚ ‚è‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã¯æ­£ã—ã„æ¯”è¼ƒè¨˜å·ã§ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
+			const std::string& comparison = lexer_ed_code[i];
 			if (i + 2 < lexer_ed_code.size())
 			{
 				i += 2;
 			}
 			else
 			{
-				error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñB2‚Â–Ú‚Ì”äŠr‘ÎÛ‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚2ã¤ç›®ã®æ¯”è¼ƒå¯¾è±¡ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
-			abnormal = true;	// if ‚ÌŒã‚É³‚µ‚¢•Ï”or”’l‚ª‚ ‚é‚©’²‚×‚é@‚È‚¯‚ê‚ÎŸ‚Ì–½—ß‚Æ‚µ‚Äˆ—‚·‚é
+			abnormal = true;	// if ã®å¾Œã«æ­£ã—ã„å¤‰æ•°oræ•°å€¤ãŒã‚ã‚‹ã‹èª¿ã¹ã‚‹ã€€ãªã‘ã‚Œã°æ¬¡ã®å‘½ä»¤ã¨ã—ã¦å‡¦ç†ã™ã‚‹
 			for (int k = 0; k < variable_list.size(); k++)
 			{
 				if (lexer_ed_code[i] == variable_list[k].code_name)
@@ -582,12 +595,12 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			{
 				if (0 > std::stoi(lexer_ed_code[i]))
 				{
-					error_mes = "”’l‚ª0‚æ‚è¬‚³‚¢‚Å‚·B‚±‚Ìƒo[ƒWƒ‡ƒ“‚Í•‰‚Ì”‚ğg—p‚Å‚«‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "æ•°å€¤ãŒ0ã‚ˆã‚Šå°ã•ã„ã§ã™ã€‚ã“ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã¯è² ã®æ•°ã‚’ä½¿ç”¨ã§ãã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if (255 < std::stoi(lexer_ed_code[i]))
 				{
-					error_mes = "”’l‚ª255‚æ‚è‘å‚«‚¢‚Å‚·B0‚©‚ç255‚Ì”ÍˆÍ“à‚É‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "æ•°å€¤ãŒ255ã‚ˆã‚Šå¤§ãã„ã§ã™ã€‚0ã‹ã‚‰255ã®ç¯„å›²å†…ã«ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				complete_assemblyL3.push_back({ "imm", "1", lexer_ed_code[i] });
@@ -602,24 +615,29 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 				}
 				else
 				{
-					error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 				if (string_to_int_check(lexer_ed_code[i]))
 				{
-					complete_assemblyL3.push_back({ "input", "1", lexer_ed_code[i] });
+					if (0 > std::stoi(lexer_ed_code[i]) || 15 < std::stoi(lexer_ed_code[i]))
+					{
+						error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ã¯0ã‹ã‚‰15ã¾ã§ã§ã™ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
+						return {};
+					}
+					complete_assemblyL3.push_back({ "input", "1", std::to_string(std::stoi(lexer_ed_code[i])) });
 					one_assemblyL3.push_back("1");
 					abnormal = false;
 				}
 				else
 				{
-					error_mes = "ƒCƒ“ƒvƒbƒgƒ|[ƒg”Ô†‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñBêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+					error_mes = "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆãƒãƒ¼ãƒˆç•ªå·ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 					return {};
 				}
 			}
 			if (abnormal)
 			{
-				error_mes = "•Ï”–¼‚ª–³Œø‚Å‚·B•Ï”‚ğ‰Šú‰»‚µ‚Ä‚©‚çg—p‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = "å¤‰æ•°åãŒç„¡åŠ¹ã§ã™ã€‚å¤‰æ•°ã‚’åˆæœŸåŒ–ã—ã¦ã‹ã‚‰ä½¿ç”¨ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
 			if (i + 2 < lexer_ed_code.size())
@@ -628,10 +646,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			else
 			{
-				error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñBƒWƒƒƒ“ƒv‚·‚éƒ‰ƒxƒ‹–¼‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚ã‚¸ãƒ£ãƒ³ãƒ—ã™ã‚‹ãƒ©ãƒ™ãƒ«åã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
-			// ƒWƒƒƒ“ƒv‚·‚éƒ‰ƒxƒ‹‚ª‘¶İ‚·‚é‚©’²‚×‚ÄAƒ‰ƒxƒ‹”Ô†‚ğæ“¾‚·‚é
+			// ã‚¸ãƒ£ãƒ³ãƒ—ã™ã‚‹ãƒ©ãƒ™ãƒ«ãŒå­˜åœ¨ã™ã‚‹ã‹èª¿ã¹ã¦ã€ãƒ©ãƒ™ãƒ«ç•ªå·ã‚’å–å¾—ã™ã‚‹
 			abnormal = true;
 			for (int j = 0; j < label_list.size(); j++)
 			{
@@ -643,43 +661,43 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			if (abnormal)
 			{
-				error_mes = "ƒ‰ƒxƒ‹–¼: " + lexer_ed_code[i] + " ‚Í–³Œø‚Å‚·Bƒ‰ƒxƒ‹‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = "ãƒ©ãƒ™ãƒ«å: " + lexer_ed_code[i] + " ã¯ç„¡åŠ¹ã§ã™ã€‚ãƒ©ãƒ™ãƒ«ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã§ã—ãŸã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
 
-			if ("==" == lexer_ed_code[i - 4])
+			if ("==" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "z", one_assemblyL3[2] });
 			}
-			else if ("!=" == lexer_ed_code[i - 4])
+			else if ("!=" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "nz", one_assemblyL3[2] });
 			}
-			else if (">" == lexer_ed_code[i - 4])
+			else if (">" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[1], one_assemblyL3[0] });
 				complete_assemblyL3.push_back({ "if", "nc", one_assemblyL3[2] });
 			}
-			else if (">=" == lexer_ed_code[i - 4])
+			else if (">=" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "c", one_assemblyL3[2] });
 			}
-			else if ("<" == lexer_ed_code[i - 4])
+			else if ("<" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[0], one_assemblyL3[1] });
 				complete_assemblyL3.push_back({ "if", "nc", one_assemblyL3[2] });
 			}
-			else if ("<=" == lexer_ed_code[i - 4])
+			else if ("<=" == comparison)
 			{
 				complete_assemblyL3.push_back({ "sub", "-1", one_assemblyL3[1], one_assemblyL3[0] });
 				complete_assemblyL3.push_back({ "if", "c", one_assemblyL3[2] });
 			}
 		}
 
-		// jump‚Ìê‡
+		// jumpã®å ´åˆ
 
 		if ("jump" == lexer_ed_code[i])
 		{
@@ -689,10 +707,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			else
 			{
-				error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñBƒWƒƒƒ“ƒv‚·‚éƒ‰ƒxƒ‹‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚ã‚¸ãƒ£ãƒ³ãƒ—ã™ã‚‹ãƒ©ãƒ™ãƒ«ã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
-			// ƒWƒƒƒ“ƒv‚·‚éƒ‰ƒxƒ‹‚ª‘¶İ‚·‚é‚©’²‚×‚ÄAƒ‰ƒxƒ‹”Ô†‚ğæ“¾‚·‚é
+			// ã‚¸ãƒ£ãƒ³ãƒ—ã™ã‚‹ãƒ©ãƒ™ãƒ«ãŒå­˜åœ¨ã™ã‚‹ã‹èª¿ã¹ã¦ã€ãƒ©ãƒ™ãƒ«ç•ªå·ã‚’å–å¾—ã™ã‚‹
 			abnormal = true;
 			for (int j = 0; j < label_list.size(); j++)
 			{
@@ -704,13 +722,13 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			if (abnormal)
 			{
-				error_mes = "ƒ‰ƒxƒ‹–¼: " + lexer_ed_code[i] + " ‚Í–³Œø‚Å‚·Bƒ‰ƒxƒ‹‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = "ãƒ©ãƒ™ãƒ«å: " + lexer_ed_code[i] + " ã¯ç„¡åŠ¹ã§ã™ã€‚ãƒ©ãƒ™ãƒ«ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã§ã—ãŸã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
 			complete_assemblyL3.push_back({ "jump", one_assemblyL3[0] });
 		}
 
-		// label‚Íƒ‰ƒxƒ‹”Ô†‚É•ÏŠ·‚·‚é
+		// labelã¯ãƒ©ãƒ™ãƒ«ç•ªå·ã«å¤‰æ›ã™ã‚‹
 
 		if ("label" == lexer_ed_code[i])
 		{
@@ -720,7 +738,7 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 			}
 			else
 			{
-				error_mes = lexer_ed_code[i] + " ‚ÌŒã‚É‰½‚à‘‚©‚ê‚Ä‚¢‚Ü‚¹‚ñBƒ‰ƒxƒ‹–¼‚ğ‹Lq‚µ‚Ä‚­‚¾‚³‚¢BêŠ‚Í" + lexer_ed_code[i + 1] + "‚Å‚·B";
+				error_mes = lexer_ed_code[i] + " ã®å¾Œã«ä½•ã‚‚æ›¸ã‹ã‚Œã¦ã„ã¾ã›ã‚“ã€‚ãƒ©ãƒ™ãƒ«åã‚’è¨˜è¿°ã—ã¦ãã ã•ã„ã€‚å ´æ‰€ã¯" + lexer_ed_code[i + 1] + "ã§ã™ã€‚";
 				return {};
 			}
 			for (int j = 0; j < label_list.size(); j++)
@@ -733,10 +751,10 @@ std::vector<std::vector<std::string>> compilerL1(std::vector<std::string> lexer_
 		}
 	}
 
-	// –½—ß‚ÌÅŒã‚ÉCPU‚ğ’â~‚³‚¹‚éhalt–½—ß‚ğ“ü‚ê‚Ä‘‚«‚Ü‚ê‚Ä‚¢‚È‚¢ROM—Ìˆæ‚ğÀs‚µ‚È‚¢‚æ‚¤‚É‚·‚é
+	// å‘½ä»¤ã®æœ€å¾Œã«CPUã‚’åœæ­¢ã•ã›ã‚‹haltå‘½ä»¤ã‚’å…¥ã‚Œã¦æ›¸ãè¾¼ã¾ã‚Œã¦ã„ãªã„ROMé ˜åŸŸã‚’å®Ÿè¡Œã—ãªã„ã‚ˆã†ã«ã™ã‚‹
 	complete_assemblyL3.push_back({ "halt" });
 
-	std::cout << "complete_assemblyL3‚Ì’†g\n";
+	std::cout << "complete_assemblyL3ã®ä¸­èº«\n";
 	for (int i = 0; i < complete_assemblyL3.size(); i++)
 	{
 		for (int j = 0; j < complete_assemblyL3[i].size(); j++)

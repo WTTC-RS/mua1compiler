@@ -1,6 +1,6 @@
 // mua1Compiler.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
-// mua1Œ¾Œê‚Å‘‚©‚ê‚½ƒvƒƒOƒ‰ƒ€‚ğCREDJXXXVIIŒü‚¯‚Ì’M¶¬mcfunction‚É•ÏŠ·‚µ‚Ü‚·
+// mua1è¨€èªã§æ›¸ã‹ã‚ŒãŸãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚’CREDJXXXVIIå‘ã‘ã®æ¨½ç”Ÿæˆmcfunctionã«å¤‰æ›ã—ã¾ã™
 
 #include <iostream>
 #include <fstream>
@@ -9,14 +9,15 @@
 #include <filesystem>
 #include <array>
 #include <sstream>
+#include <stdexcept>
 
 #include <windows.h>
 #include <commdlg.h>
 
 #include "Header.h"
 
-// CSVƒtƒ@ƒCƒ‹“Ç‚İ‚İ
-std::vector<std::string> readCode()
+// CSVãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿
+bool readCode(std::vector<std::string>& data)
 {
     wchar_t filename[MAX_PATH] = L"";
 
@@ -24,26 +25,28 @@ std::vector<std::string> readCode()
     dialog.lStructSize = sizeof(dialog);
     dialog.lpstrFile = filename;
     dialog.nMaxFile = MAX_PATH;
-    dialog.lpstrFilter = L"txtƒtƒ@ƒCƒ‹ (*.txt)\0*.txt\0";
+    dialog.lpstrFilter = L"txtãƒ•ã‚¡ã‚¤ãƒ« (*.txt)\0*.txt\0";
     dialog.Flags = OFN_FILEMUSTEXIST;
 
-    // ƒtƒ@ƒCƒ‹‘I‘ğ
+    // ãƒ•ã‚¡ã‚¤ãƒ«é¸æŠ
     if (!GetOpenFileNameW(&dialog))
     {
-        return {};
+        if (CommDlgExtendedError() != 0)
+        {
+            throw std::runtime_error("ãƒ•ã‚¡ã‚¤ãƒ«ã®é¸æŠã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
+        }
+        return false;
     }
 
-    // ƒtƒ@ƒCƒ‹‚ğŠJ‚­
+    // ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
     std::ifstream file;
     file.open(filename);
 
     if (!file.is_open())
     {
-        std::cout << "“Ç‚İ‚İƒGƒ‰[\n";
-        return {};
+        throw std::runtime_error("å…¥åŠ›ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸã€‚");
     }
 
-    std::vector<std::string> data;
     std::string line;
 
     while (std::getline(file, line))
@@ -51,10 +54,14 @@ std::vector<std::string> readCode()
         data.push_back(line);
     }
 
-    return data;
+    if (file.bad() || !file.eof())
+    {
+        throw std::runtime_error("å…¥åŠ›ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
+    }
+    return true;
 }
 
-// ƒGƒ‰[ƒƒO‘‚«‚İ
+// ã‚¨ãƒ©ãƒ¼ãƒ­ã‚°æ›¸ãè¾¼ã¿
 void writeERROR(const std::string error_mes)
 {
     std::ofstream file("error_log.txt");
@@ -64,7 +71,7 @@ void writeERROR(const std::string error_mes)
     file.close();
 }
 
-// CSVƒtƒ@ƒCƒ‹‘‚«‚İ
+// CSVãƒ•ã‚¡ã‚¤ãƒ«æ›¸ãè¾¼ã¿
 void writeCSV(const std::vector<std::string>& data)
 {
     wchar_t filename[MAX_PATH] = L"msa3_program.csv";
@@ -73,23 +80,23 @@ void writeCSV(const std::vector<std::string>& data)
     dialog.lStructSize = sizeof(dialog);
     dialog.lpstrFile = filename;
     dialog.nMaxFile = MAX_PATH;
-    dialog.lpstrFilter = L"CSVƒtƒ@ƒCƒ‹ (*.csv)\0*.csv\0";
+    dialog.lpstrFilter = L"CSVãƒ•ã‚¡ã‚¤ãƒ« (*.csv)\0*.csv\0";
     dialog.lpstrDefExt = L"csv";
     dialog.Flags = OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT;
 
-    // •Û‘¶æ‘I‘ğ
+    // ä¿å­˜å…ˆé¸æŠ
     if (!GetSaveFileNameW(&dialog))
     {
         return;
     }
 
-    // ƒtƒ@ƒCƒ‹‚ğŠJ‚­
+    // ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é–‹ã
     std::ofstream file;
     file.open(filename);
 
     if (!file.is_open())
     {
-        std::cout << "•Û‘¶ƒGƒ‰[\n";
+        std::cout << "ä¿å­˜ã‚¨ãƒ©ãƒ¼\n";
         return;
     }
 
@@ -100,18 +107,22 @@ void writeCSV(const std::vector<std::string>& data)
 }
 
 
-int main()
+int main() try
 {
-    // ƒGƒ‰[ƒƒbƒZ[ƒW‚ğ“ü‚ê‚é
-    std::string error_mes = "ƒGƒ‰[‚Í‚ ‚è‚Ü‚¹‚ñ";
+    // ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å…¥ã‚Œã‚‹
+    std::string error_mes = "ã‚¨ãƒ©ãƒ¼ã¯ã‚ã‚Šã¾ã›ã‚“";
 
-    // ƒGƒ‰[ƒƒbƒZ[ƒW‚ªXV‚³‚ê‚Ä‚¢‚½‚çƒGƒ‰[“à—e‚ğo—Í‚·‚é
+    // ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒæ›´æ–°ã•ã‚Œã¦ã„ãŸã‚‰ã‚¨ãƒ©ãƒ¼å†…å®¹ã‚’å‡ºåŠ›ã™ã‚‹
     const std::string default_error_mes = error_mes;
 
-    // mua1ƒ\[ƒXƒR[ƒh“Ç‚İ‚İ
-    std::vector<std::string> input_data = readCode();
+    // mua1ã‚½ãƒ¼ã‚¹ã‚³ãƒ¼ãƒ‰èª­ã¿è¾¼ã¿
+    std::vector<std::string> input_data;
+    if (!readCode(input_data))
+    {
+        return 0;
+    }
 
-    // š‹å‰ğÍ‚ğs‚Á‚½Œã‚ÌƒR[ƒh
+    // å­—å¥è§£æã‚’è¡Œã£ãŸå¾Œã®ã‚³ãƒ¼ãƒ‰
     std::vector<std::string> lexer_ed = lexer(input_data);
 
     std::vector<std::vector<std::string>> assemblyL3 = compilerL1(lexer_ed, error_mes);
@@ -120,23 +131,29 @@ int main()
 
     if (default_error_mes != error_mes)
     {
-        std::cout << "ƒGƒ‰[‚ª”­¶‚µ‚Ü‚µ‚½\n";
-        std::cout << "ƒGƒ‰[“à—e : " + error_mes + "\n";
+        std::cout << "ã‚¨ãƒ©ãƒ¼ãŒç™ºç”Ÿã—ã¾ã—ãŸ\n";
+        std::cout << "ã‚¨ãƒ©ãƒ¼å†…å®¹ : " + error_mes + "\n";
 
-        return 0;
+        return 1;
     }
 
     std::vector<std::vector<std::vector<std::string>>> assemblyL2 = assemblerL3(assemblyL3);
 
     std::vector<std::vector<std::string>> assemblyL1 = assemblerL2(assemblyL2);
 
-    // ƒAƒZƒ“ƒuƒŠL1‚©‚çmsa3(16i”)‚É•ÏŠ·Œã‚ÌƒR[ƒh
+    // ã‚¢ã‚»ãƒ³ãƒ–ãƒªL1ã‹ã‚‰msa3(16é€²æ•°)ã«å¤‰æ›å¾Œã®ã‚³ãƒ¼ãƒ‰
     std::vector<std::string> msa3 = assemblerL1(assemblyL1);
 
-    // msa3‚ğCREDJXXXVII‚ÌROM‚ÌŒ`‚É‡‚¤‚æ‚¤‚É•ÏŠ·‚·‚é
+    // msa3ã‚’CREDJXXXVIIã®ROMã®å½¢ã«åˆã†ã‚ˆã†ã«å¤‰æ›ã™ã‚‹
     std::vector<std::string> CREDJXXXVII_program = msa3_to_CREDJXXXVII(msa3);
 
     writeCSV(CREDJXXXVII_program);
 
     return 0;
+}
+catch (const std::exception& e)
+{
+    writeERROR(e.what());
+    std::cerr << e.what() << "\n";
+    return 1;
 }
