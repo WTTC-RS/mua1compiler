@@ -133,9 +133,9 @@ std::vector<std::string> assemblerL1(std::vector<std::vector<std::string>> assem
 		{
 			throw std::invalid_argument("無効な命令です。対象の命令は " + assemblyL1[i][0] + " です。");
 		}
-		if (before_msa3.size() > 4096)
+		if (before_msa3.size() > 3712)
 		{
-			throw std::out_of_range("プログラムのサイズがROMのアドレス空間（4096命令）を超えています。");
+			throw std::out_of_range("プログラムのサイズがROMのアドレス空間（3712命令）を超えています。");
 		}
 	}
 
